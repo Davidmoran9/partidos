@@ -1,0 +1,28 @@
+<div class="filters no-print">
+  <form class="row" method="get" action="/partidos" style="align-items:end">
+    <div class="field"><label for="f-fecha">Fecha</label>
+      <select id="f-fecha" name="fecha" onchange="this.form.submit()"><option value="">Todas</option><% rounds.forEach(r => { %><option value="<%= r %>" <%= fecha === r ? 'selected' : '' %>>Fecha <%= r %></option><% }) %></select></div>
+    <div class="field"><label for="f-estado">Estado</label>
+      <select id="f-estado" name="estado" onchange="this.form.submit()"><option value="">Todos</option><% MATCH_STATUS.forEach(s => { %><option <%= estado === s ? 'selected' : '' %>><%= s %></option><% }) %></select></div>
+    <noscript><button class="btn">Filtrar</button></noscript>
+  </form>
+  <div class="row" style="margin-left:auto">
+    <% if (activeCat !== 'todas') { %>
+    <form class="inline" method="post" action="/partidos/generar" data-confirm="Se rehace el calendario de la categoría. Los partidos ya jugados se conservan; los programados se reemplazan. ¿Continuar?">
+      <input type="hidden" name="category" value="<%= activeCat %>"><button class="btn"><%- icon('refresh', 16) %>Regenerar calendario</button>
+    </form><% } %>
+    <a class="btn btn-amber" href="/partidos/nuevo"><%- icon('plus', 16) %>Programar partido</a>
+  </div>
+</div>
+
+<% if (!groups.length) { %>
+  <div class="panel"><div class="empty"><b>No hay partidos con ese filtro</b>Cambia el filtro o genera el calendario de la categoría.</div></div>
+<% } else { %>
+<section class="panel">
+  <% groups.forEach(g => { %>
+    <div class="round-head"><%= g.catName %> · Fecha <%= g.round %><% if (g.bye.length) { %><span class="bye">Descansa: <%= g.bye.map(t => t.name).join(', ') %></span><% } %></div>
+    <% g.matches.forEach(m => { %><%- include('../partials/match-row', { m, editable: true }) %><% }) %>
+  <% }) %>
+</section>
+<p class="muted small" style="margin-top:.75rem"><%= total %> partido<%= total === 1 ? '' : 's' %>.</p>
+<% } %>

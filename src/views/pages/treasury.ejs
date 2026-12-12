@@ -1,0 +1,59 @@
+<div class="strip">
+  <div class="strip-item"><b class="pos-ok"><%= money(totals.income) %></b><span>ingresos</span></div>
+  <div class="strip-item"><b class="neg"><%= money(totals.expense) %></b><span>egresos</span></div>
+  <div class="strip-item"><b><%= money(totals.balance) %></b><span>saldo de caja</span></div>
+  <span class="muted small">Caja chica y gastos del Presidente hasta $200.00 (Art. 10 y 12).</span>
+</div>
+
+<div class="dash">
+  <div>
+    <section class="panel">
+      <div class="panel-head"><h2>Libro de movimientos</h2></div>
+      <% if (!ledger.length) { %><div class="empty"><b>Sin movimientos</b>Registra el primero a la derecha.</div><% } else { %>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>Fecha</th><th>Club</th><th>Concepto</th><th>Tipo</th><th class="num">Valor</th><th></th></tr></thead>
+        <tbody>
+        <% ledger.forEach(x => { %>
+          <tr>
+            <td class="muted"><%= dateEs(x.date) %></td>
+            <td class="strong"><%= x.club %></td>
+            <td><%= x.concept %></td>
+            <td><%- x.type === 'ingreso' ? '<span class="pill pill-ok">Ingreso</span>' : '<span class="pill pill-bad">Egreso</span>' %></td>
+            <td class="num strong <%= x.type === 'ingreso' ? 'pos-ok' : 'neg' %>"><%= x.type === 'ingreso' ? '+' : '−' %><%= money(x.amount) %></td>
+            <td class="num"><form class="inline no-print" method="post" action="/tesoreria/<%= x.id %>/eliminar" data-confirm="¿Eliminar este movimiento?"><button class="btn btn-sm btn-icon btn-danger" aria-label="Eliminar movimiento"><%- icon('trash', 15) %></button></form></td>
+          </tr>
+        <% }) %>
+        </tbody></table></div>
+      <% } %>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Cuenta por club</h2></div>
+      <% clubs.forEach(c => { %>
+        <details class="club">
+          <summary><%- crest(c.team, 26) %><span class="grow strong"><%= c.team.name %></span><span class="strong <%= c.balance >= 0 ? 'pos-ok' : 'neg' %>"><%= money(c.balance) %></span></summary>
+          <div class="inner"><% if (!c.rows.length) { %><span class="muted">Sin movimientos.</span><% } else { %><dl class="kv"><% c.rows.forEach(x => { %><dt><%= dateEs(x.date) %></dt><dd style="font-weight:500"><%= x.concept %> <b class="<%= x.type === 'ingreso' ? 'pos-ok' : 'neg' %>"><%= x.type === 'ingreso' ? '+' : '−' %><%= money(x.amount) %></b></dd><% }) %></dl><% } %></div>
+        </details>
+      <% }) %>
+    </section>
+  </div>
+
+  <aside class="rail">
+    <section class="panel">
+      <div class="panel-head"><h2>Registrar movimiento</h2></div>
+      <form class="form panel-body" method="post" action="/tesoreria">
+        <div class="field"><span class="lbl">Cobros frecuentes</span>
+          <div class="chips"><% presets.forEach(p => { %><button type="button" class="chip" data-preset data-concept="<%= p.concept %>" data-amount="<%= p.amount %>"><%= p.label %> $<%= p.amount %></button><% }) %></div></div>
+        <div class="grid-2">
+          <div class="field"><label for="tx-type">Tipo</label><select id="tx-type" name="type"><option value="ingreso">Ingreso</option><option value="egreso">Egreso</option></select></div>
+          <div class="field"><label for="tx-date">Fecha</label><input id="tx-date" type="date" name="date" value="<%= today %>"></div>
+        </div>
+        <div class="field"><label for="tx-club">Club</label>
+          <select id="tx-club" name="club"><option value="Liga General">Liga General / externo</option><% teams.forEach(t => { %><option><%= t.name %></option><% }) %></select></div>
+        <div class="field"><label for="tx-concept">Concepto</label><input id="tx-concept" type="text" name="concept" maxlength="200" required></div>
+        <div class="field"><label for="tx-amount">Valor (USD)</label><input id="tx-amount" type="number" name="amount" min="0.01" step="0.01" required></div>
+        <button class="btn btn-primary"><%- icon('plus', 16) %>Registrar</button>
+      </form>
+    </section>
+  </aside>
+</div>

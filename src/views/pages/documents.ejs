@@ -1,0 +1,41 @@
+<script>window.DOC_TEMPLATES = <%- JSON.stringify(TEMPLATES).replace(/</g, '\\u003c') %>;</script>
+<div class="dash">
+  <section class="panel">
+    <div class="panel-head"><h2>Nuevo documento certificado</h2></div>
+    <form class="form panel-body" method="post" action="/documentos" style="max-width:none">
+      <div class="grid-2">
+        <div class="field"><label for="doc-type">Tipo de documento</label>
+          <select id="doc-type"><option value="acta_sesion">Acta de sesión / Asamblea</option><option value="resolucion_disciplina">Resolución de disciplina</option><option value="pase_jugador">Certificado de pase</option><option value="informe_tesoreria">Constancia de tesorería</option></select></div>
+        <div class="field"><label for="doc-code">Prefijo del código</label><input id="doc-code" type="text" name="code" maxlength="30"><span class="hint">Se numera solo: PREFIJO-001/<%= year %></span></div>
+      </div>
+      <div class="field"><label for="doc-title">Título</label><input id="doc-title" type="text" name="title" maxlength="200" required></div>
+      <div class="field"><label for="doc-body">Contenido</label><textarea id="doc-body" name="body" rows="7" maxlength="6000" required></textarea></div>
+      <div class="sigs" style="grid-template-columns:1fr 1fr">
+        <% [['1', 'Firmante principal', 'Presidente, secretaria…'], ['2', 'Segundo firmante / testigo', 'Secretario, vocal, delegado…']].forEach(([k, label, ph]) => { %>
+          <div class="sig">
+            <span class="lbl"><%= label %></span>
+            <canvas aria-label="Recuadro de firma: <%= label %>"></canvas>
+            <input type="hidden" name="sig_<%= k %>" value="">
+            <input class="sig-name" type="text" name="signame_<%= k %>" placeholder="<%= ph %>" aria-label="Nombre de quien firma">
+            <div class="sig-actions"><span data-sig-status>Sin firma</span><button type="button" class="btn btn-sm" data-sig-clear>Borrar</button></div>
+          </div>
+        <% }) %>
+      </div>
+      <p class="muted small">Se requiere al menos una firma. Al certificar se calcula un sello SHA-256 del contenido y las firmas; si alguien altera el documento, la verificación lo detecta.</p>
+      <div class="form-actions"><button class="btn btn-primary"><%- icon('pen', 16) %>Firmar y certificar</button></div>
+    </form>
+  </section>
+
+  <aside class="rail">
+    <section class="panel">
+      <div class="panel-head"><h2>Certificados</h2><span class="pill pill-idle"><%= docs.length %></span></div>
+      <% if (!docs.length) { %><div class="empty"><b>Aún no hay documentos</b>Los que firmes aparecerán aquí.</div><% } else { docs.forEach(d => { %>
+        <a href="/documentos/<%= d.id %>" style="display:block;padding:.75rem 1rem;border-bottom:1px solid var(--line-2);text-decoration:none;color:inherit">
+          <div class="row between"><span class="pill pill-ok"><%= d.code %></span><%- d.intact ? '<span class="pill pill-idle">Íntegro</span>' : '<span class="pill pill-bad">Alterado</span>' %></div>
+          <div class="strong" style="margin-top:.3rem"><%= d.title %></div>
+          <div class="muted small"><%= dateTimeEs(d.createdAt) %></div>
+        </a>
+      <% }) } %>
+    </section>
+  </aside>
+</div>

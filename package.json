@@ -1,0 +1,17 @@
+{
+  "name": "gestor-partidos",
+  "version": "1.0.0",
+  "description": "Gestor Pro - Liga Deportiva Barrial El Mirador (MVC: Express + EJS)",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2"
+  }
+}

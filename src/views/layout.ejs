@@ -1,0 +1,88 @@
+<%
+const NAV = [
+  { group: 'Competencia', items: [
+    { id: 'dashboard', href: '/', label: 'Resumen', icon: 'home' },
+    { id: 'standings', href: '/posiciones', label: 'Posiciones', icon: 'trophy' },
+    { id: 'matches', href: '/partidos', label: 'Partidos', icon: 'calendar' },
+    { id: 'vocalia', href: '/vocalia', label: 'Vocalía', icon: 'clipboard' }
+  ]},
+  { group: 'Clubes', items: [
+    { id: 'teams', href: '/equipos', label: 'Clubes', icon: 'shield' },
+    { id: 'players', href: '/jugadores', label: 'Jugadores', icon: 'users' },
+    { id: 'scorers', href: '/goleadores', label: 'Goleadores', icon: 'ball' }
+  ]},
+  { group: 'Gestión', items: [
+    { id: 'sanctions', href: '/sanciones', label: 'Sanciones', icon: 'alert' },
+    { id: 'treasury', href: '/tesoreria', label: 'Tesorería', icon: 'wallet' },
+    { id: 'documents', href: '/documentos', label: 'Documentos', icon: 'pen' },
+    { id: 'rules', href: '/reglamento', label: 'Reglamento', icon: 'book' }
+  ]}
+];
+const CAT_LINKS = [{ slug: 'maxima', label: 'Máxima' }, { slug: 'primera', label: 'Primera' }, { slug: 'femenino', label: 'Femenino' }, { slug: 'todas', label: 'Todas' }];
+const hideCat = typeof noCat !== 'undefined' && noCat;
+%><!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073b2c">
+  <title><%= title ? title + ' · ' : '' %>Gestor Pro · Liga El Mirador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2l15 5v12c0 9-6 15-15 19C11 34 5 28 5 19V7z' fill='%23073b2c'/%3E%3Cpath d='M12 26v-7M20 26V13M28 26v-10' stroke='%23f7b92f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/css/app.css?v=<%= assetV %>">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l15 5v12c0 9-6 15-15 19C11 34 5 28 5 19V7z" fill="#0d6b52" stroke="#f7b92f" stroke-width="1.6"/><path d="M12.5 26v-6M20 26V13.5M27.5 26v-9" stroke="#f7b92f" stroke-width="3.6" stroke-linecap="round"/></svg>
+      <span><b>Gestor Pro</b><span>Liga Barrial &laquo;El Mirador&raquo;<br>Microfútbol · Quito</span></span>
+    </a>
+    <a class="live-link" href="/en-vivo" target="_blank" rel="noopener"><span class="live-dot" aria-hidden="true"></span><span><b>Modo marcador</b><small>Pantalla para la cancha o TV</small></span></a>
+    <nav class="nav" aria-label="Secciones">
+      <% NAV.forEach(g => { %>
+        <div class="nav-group">
+          <div class="nav-label"><%= g.group %></div>
+          <% g.items.forEach(it => { %>
+            <a href="<%= it.href %>" <%- section === it.id ? 'aria-current="page"' : '' %>><%- icon(it.icon, 19) %><%= it.label %></a>
+          <% }) %>
+        </div>
+      <% }) %>
+    </nav>
+    <div class="side-foot">
+      <a href="/respaldo"><%- icon('database', 14) %> Respaldo de datos</a><br>
+      <%= league.decree %> · fundada el <%= league.founded %>
+    </div>
+  </aside>
+  <div class="scrim" data-nav-toggle></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button type="button" class="btn btn-icon menu-btn" data-nav-toggle aria-label="Abrir menú"><%- icon('menu', 20) %></button>
+      <h1><%= title %></h1>
+      <button type="button" class="btn btn-sm search-btn no-print" data-open-palette aria-label="Buscar en toda la app"><%- icon('search', 15) %><span>Buscar</span><kbd>Ctrl K</kbd></button>
+      <% if (!hideCat) { %>
+        <nav class="seg no-print" aria-label="Categoría">
+          <% CAT_LINKS.forEach(c => { %><a href="<%= currentPath %>?cat=<%= c.slug %>" aria-current="<%= activeCat === c.slug %>"><%= c.label %></a><% }) %>
+        </nav>
+      <% } %>
+    </header>
+    <% if (flash) { %><div class="flash <%= flash.kind === 'bad' ? 'bad' : 'ok' %>" role="status"><%- icon(flash.kind === 'bad' ? 'alert' : 'check', 18) %><%= flash.msg %></div><% } %>
+    <main class="page"><%- body %></main>
+  </div>
+</div>
+<div id="palette" class="palette" role="dialog" aria-modal="true" aria-label="Buscador rápido" hidden>
+  <div class="pal-box">
+    <div class="pal-in"><%- icon('search', 18) %><input type="text" placeholder="Busca un club, jugador, partido o página…" aria-label="Buscar" autocomplete="off"><kbd>Esc</kbd></div>
+    <ul></ul>
+    <div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> moverse</span><span><kbd>Enter</kbd> abrir</span></div>
+  </div>
+</div>
+<script src="/static/js/app.js?v=<%= assetV %>" defer></script>
+<script src="/static/js/signature.js?v=<%= assetV %>" defer></script>
+<script src="/static/js/palette.js?v=<%= assetV %>" defer></script>
+<script src="/static/js/share.js?v=<%= assetV %>" defer></script>
+</body>
+</html>

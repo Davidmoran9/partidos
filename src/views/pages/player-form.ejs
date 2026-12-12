@@ -1,0 +1,26 @@
+<form class="form panel panel-body" method="post" action="<%= p.id ? '/jugadores/' + p.id : '/jugadores' %>" style="max-width:680px">
+  <% if (error) { %><div class="error" role="alert"><%= error %></div><% } %>
+  <div class="grid-2">
+    <div class="field"><label for="name">Nombre completo</label><input id="name" type="text" name="name" value="<%= p.name %>" required maxlength="80" autofocus></div>
+    <div class="field"><label for="number">Número de camiseta</label><input id="number" type="text" inputmode="numeric" name="number" value="<%= p.number %>" required maxlength="3"></div>
+  </div>
+  <div class="grid-2">
+    <div class="field"><label for="teamId">Club</label>
+      <select id="teamId" name="teamId" required><option value="">Elige un club</option>
+        <% [['maxima','Máxima'],['primera','Primera'],['femenino','Femenino']].forEach(([slug, label]) => { %><optgroup label="<%= label %>"><% teams.filter(t => t.category === slug).forEach(t => { %><option value="<%= t.id %>" <%= p.teamId === t.id ? 'selected' : '' %>><%= t.name %></option><% }) %></optgroup><% }) %>
+      </select><span class="hint">Máximo 20 jugadores por equipo (Art. 25).</span></div>
+    <div class="field"><label for="cedula">Cédula</label><input id="cedula" type="text" inputmode="numeric" name="cedula" value="<%= p.cedula %>" maxlength="13"></div>
+  </div>
+  <div class="grid-3">
+    <div class="field"><label for="position">Posición</label><select id="position" name="position"><% POSITIONS.forEach(o => { %><option <%= p.position === o || (o === 'Delantero' && p.position === 'Delantera') ? 'selected' : '' %>><%= o %></option><% }) %></select></div>
+    <div class="field"><label for="passType">Tipo de pase</label><select id="passType" name="passType"><% PASS_TYPES.forEach(o => { %><option <%= p.passType === o ? 'selected' : '' %>><%= o %></option><% }) %></select></div>
+    <div class="field"><label for="originTeam">Club de origen</label><input id="originTeam" type="text" name="originTeam" value="<%= p.originTeam %>"></div>
+  </div>
+  <div class="field"><span class="lbl">Foto (opcional)</span>
+    <div class="row"><input type="file" accept="image/*" data-image-to="photo" data-preview="photo-prev" data-max="200">
+      <% if (p.photo) { %><img class="crest crest-img" style="--s:48px" src="<%= p.photo %>" alt="Foto actual"><button type="button" class="btn btn-sm" data-clear-image="photo" data-preview="photo-prev">Quitar</button><% } %>
+      <img id="photo-prev" class="crest crest-img" style="--s:48px" hidden alt="Vista previa"></div>
+    <input type="hidden" id="photo" name="photo" value=""></div>
+  <p class="muted small">Pase Senior $10 · Femenino $6 · Infantil $0. Cobra el pase desde Tesorería.</p>
+  <div class="form-actions"><button class="btn btn-primary"><%- icon('check', 16) %>Guardar jugador</button><a class="btn" href="/jugadores">Cancelar</a></div>
+</form>

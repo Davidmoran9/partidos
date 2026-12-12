@@ -1,0 +1,21 @@
+<p class="page-intro">Cada partido tiene su hoja digital: nómina, goles, tarjetas, informes y las cuatro firmas del acta (vocal, árbitro y los dos capitanes, Art. 60.k).</p>
+
+<% if (incomplete.length) { %>
+<section class="panel">
+  <div class="panel-head"><h2>Jugados con firmas pendientes</h2><span class="pill pill-warn"><%= incomplete.length %></span></div>
+  <% incomplete.forEach(m => { %><%- include('../partials/match-row', { m }) %><% }) %>
+</section>
+<% } %>
+
+<section class="panel">
+  <div class="panel-head"><h2>Por jugar</h2></div>
+  <% if (!pending.length) { %><div class="empty"><b>No hay partidos pendientes</b>Todo el calendario de esta categoría está jugado.</div>
+  <% } else { pending.forEach(m => { %><%- include('../partials/match-row', { m }) %><% }) } %>
+</section>
+
+<% if (done.length) { %>
+<section class="panel">
+  <div class="panel-head"><h2>Actas completas</h2></div>
+  <% done.forEach(m => { %><%- include('../partials/match-row', { m }) %><% }) %>
+</section>
+<% } %>

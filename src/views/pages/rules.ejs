@@ -1,0 +1,26 @@
+<div class="row between no-print" style="margin-bottom:1rem">
+  <div class="row">
+    <div class="field" style="min-width:min(420px,100%)"><label class="sr" for="rules-q">Buscar en el reglamento</label>
+      <input id="rules-q" type="search" placeholder="Buscar artículo o palabra: garantía, vocalía, gresca, Art. 19…"></div>
+    <span class="muted small" id="rules-count"></span>
+  </div>
+  <div class="row">
+    <span class="pill pill-idle"><%= articles %> artículos</span>
+    <button class="btn btn-sm" onclick="window.print()"><%- icon('print', 15) %>Imprimir</button>
+    <a class="btn btn-sm" href="/reglamento/editar"><%- icon('edit', 15) %>Editar</a>
+  </div>
+</div>
+<div class="rules-grid">
+  <nav class="rules-toc no-print" aria-label="Capítulos"><% sections.forEach(s => { %><a href="#<%= s.key %>"><%= s.short ? s.short + ': ' : '' %><%= s.short ? s.title.replace(/^De la |^Del |^De los |^De las /i, '') : s.title %></a><% }) %></nav>
+  <div>
+    <% sections.forEach(s => { %>
+    <section class="panel" id="<%= s.key %>" data-block>
+      <div class="panel-head"><h2><%= s.short ? s.short.replace('Cap.', 'Capítulo') + ' · ' : '' %><%= s.title %></h2></div>
+      <% s.items.forEach(i => { %>
+        <% if (i.label) { %><div class="rule" data-rule><span class="art"><%= i.label %></span><span><%= i.text %></span></div>
+        <% } else { %><div class="rule plain" data-rule><span><%= i.text %></span></div><% } %>
+      <% }) %>
+    </section>
+    <% }) %>
+  </div>
+</div>

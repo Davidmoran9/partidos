@@ -1,0 +1,17 @@
+# Render Blueprint: crea el servicio web gratis desde este repositorio.
+services:
+  - type: web
+    name: gestor-partidos
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /salud
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      # Opcional: protege toda la app con usuario y clave (HTTP Basic). Defínelas en el panel de Render.
+      - key: BASIC_AUTH_USER
+        sync: false
+      - key: BASIC_AUTH_PASS
+        sync: false

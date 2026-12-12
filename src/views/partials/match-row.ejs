@@ -1,0 +1,16 @@
+<div class="mrow">
+  <div class="when"><b>F<%= m.round %></b><%= m.date ? dateEs(m.date) : 'Sin fecha' %><%= m.time ? ' · ' + m.time : '' %></div>
+  <div class="side home"><%- crest(m.home, 28) %><span class="name"><%= m.home.name %></span></div>
+  <div class="mid">
+    <% if (m.played) { %><div class="score"><%= m.homeScore %><i>–</i><%= m.awayScore %></div><% } else { %><div class="score pending">vs</div><% } %>
+    <%- statusPill(m.status) %><% if (m.played && m.sigCount < 4) { %><span class="pill pill-warn" title="Faltan firmas en el acta">Firmas <%= m.sigCount %>/4</span><% } %>
+  </div>
+  <div class="side away"><%- crest(m.away, 28) %><span class="name"><%= m.away.name %></span></div>
+  <div class="act row no-print">
+    <a class="btn btn-sm <%= m.played ? '' : 'btn-primary' %>" href="/vocalia/<%= m.id %>" title="<%= m.played ? 'Ver el acta' : 'Abrir la hoja de vocalía' %>"><%- icon('clipboard', 15) %><%= m.played ? 'Acta' : 'Vocalía' %></a>
+    <% if (typeof editable !== 'undefined' && editable) { %>
+      <a class="btn btn-sm btn-icon" href="/partidos/<%= m.id %>/editar" title="Editar partido" aria-label="Editar partido"><%- icon('edit', 15) %></a>
+      <form class="inline" method="post" action="/partidos/<%= m.id %>/eliminar" data-confirm="¿Eliminar este partido y su acta?"><button class="btn btn-sm btn-icon btn-danger" title="Eliminar partido" aria-label="Eliminar partido"><%- icon('trash', 15) %></button></form>
+    <% } %>
+  </div>
+</div>

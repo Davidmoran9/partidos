@@ -1,0 +1,25 @@
+<div class="tbl-wrap">
+  <table class="tbl <%= typeof compact !== 'undefined' && compact ? '' : 'stagger' %>">
+    <thead><tr>
+      <th style="width:44px">#</th><th>Club</th>
+      <th class="num" title="Partidos jugados">PJ</th>
+      <% if (!(typeof compact !== 'undefined' && compact)) { %><th class="num" title="Ganados">PG</th><th class="num" title="Empatados">PE</th><th class="num" title="Perdidos">PP</th><th class="num" title="Goles a favor">GF</th><th class="num" title="Goles en contra">GC</th><% } %>
+      <th class="num" title="Diferencia de goles">DG</th>
+      <% if (!(typeof compact !== 'undefined' && compact)) { %><th class="num" title="Bonificación de etapa (1.º +1, 2.º +0,5)">Bon.</th><% } %>
+      <th class="num">Pts</th>
+    </tr></thead>
+    <tbody>
+      <% rows.forEach(r => { %>
+        <tr>
+          <td><span class="pos <%= r.zone %>"><%= r.pos %></span></td>
+          <td><div class="team-cell"><%- crest(r.team, 28) %><a href="/equipos/<%= r.team.id %>"><%= r.team.name %></a></div></td>
+          <td class="num"><%= r.pj %></td>
+          <% if (!(typeof compact !== 'undefined' && compact)) { %><td class="num"><%= r.pg %></td><td class="num"><%= r.pe %></td><td class="num"><%= r.pp %></td><td class="num"><%= r.gf %></td><td class="num"><%= r.gc %></td><% } %>
+          <td class="num"><%= r.gd > 0 ? '+' + r.gd : r.gd %></td>
+          <% if (!(typeof compact !== 'undefined' && compact)) { %><td class="num"><%- r.bonus ? `<span class="bonus">+${r.bonus}</span>` : '<span class="muted">–</span>' %></td><% } %>
+          <td class="num"><span class="pts"><%= r.pts + r.bonus %></span><% if (r.deducted) { %> <span class="neg small" title="Puntos descontados por sanción">(−<%= r.deducted %>)</span><% } %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>

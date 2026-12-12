@@ -1,0 +1,30 @@
+<div class="row between" style="margin-bottom:1rem">
+  <p class="page-intro" style="margin:0">Comisión de Disciplina y Sanciones (Art. 69 – 86). Las multas por tarjeta se crean solas desde la vocalía; pagarlas las suma a tesorería.</p>
+  <a class="btn btn-amber" href="/sanciones/nueva"><%- icon('plus', 16) %>Registrar sanción</a>
+</div>
+<div class="strip">
+  <div class="strip-item"><b class="neg"><%= money(pendingTotal) %></b><span>por cobrar · <%= pendingCount %> multa<%= pendingCount === 1 ? '' : 's' %></span></div>
+  <div class="strip-item"><b class="pos-ok"><%= money(paidTotal) %></b><span>cobrado</span></div>
+  <div class="strip-item"><b><%= pointsLost %></b><span>puntos descontados</span></div>
+</div>
+<section class="panel">
+  <% if (!list.length) { %><div class="empty"><b>Sin sanciones</b>No hay sanciones registradas para esta categoría.</div><% } else { %>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>Fecha</th><th>Sancionado</th><th>Club</th><th>Motivo</th><th class="num">Susp.</th><th class="num">Multa</th><th class="num">Puntos</th><th>Cobro</th><th></th></tr></thead>
+    <tbody>
+    <% list.forEach(s => { %>
+      <tr>
+        <td class="muted"><%= dateEs(s.date) %></td>
+        <td class="strong"><%= s.person %><% if (s.auto) { %> <span class="pill pill-idle" title="Generada desde la hoja de vocalía">Auto</span><% } %></td>
+        <td><div class="team-cell"><%- crest(s.team, 22) %><%= s.team.name %></div></td>
+        <td><%= s.reason %></td>
+        <td class="num"><%= s.matchesSuspended || '–' %></td>
+        <td class="num"><%= money(s.fine) %></td>
+        <td class="num"><%- Number(s.pointsLost) > 0 ? '<span class="neg strong">−' + s.pointsLost + '</span>' : '–' %></td>
+        <td><% if (Number(s.fine) > 0) { %><form class="inline" method="post" action="/sanciones/<%= s.id %>/pago"><button class="btn btn-sm <%= s.paid ? '' : 'btn-amber' %>"><%- s.paid ? icon('check', 14) + 'Pagada' : 'Cobrar' %></button></form><% } else { %><span class="muted">—</span><% } %></td>
+        <td class="num"><form class="inline no-print" method="post" action="/sanciones/<%= s.id %>/eliminar" data-confirm="¿Eliminar esta sanción? Si estaba cobrada, también se retira el ingreso de tesorería."><button class="btn btn-sm btn-icon btn-danger" aria-label="Eliminar sanción"><%- icon('trash', 15) %></button></form></td>
+      </tr>
+    <% }) %>
+    </tbody></table></div>
+  <% } %>
+</section>

@@ -1,0 +1,25 @@
+<form class="form panel panel-body" method="post" action="<%= match.id ? '/partidos/' + match.id : '/partidos' %>" style="max-width:720px">
+  <% if (error) { %><div class="error" role="alert"><%= error %></div><% } %>
+  <div class="grid-2">
+    <div class="field"><label for="category">Categoría</label>
+      <select id="category" name="category"><% CATEGORIES.forEach(c => { %><option value="<%= c.slug %>" <%= match.category === c.slug ? 'selected' : '' %>><%= c.name %></option><% }) %></select></div>
+    <div class="field"><label for="round">Fecha (jornada)</label><input id="round" type="number" name="round" min="1" max="99" value="<%= match.round %>" required></div>
+  </div>
+  <div class="grid-2">
+    <div class="field"><label for="homeTeamId">Local</label>
+      <select id="homeTeamId" name="homeTeamId" required><option value="">Elige un club</option>
+        <% CATEGORIES.forEach(c => { %><optgroup label="<%= c.name %>"><% teams.filter(t => t.category === c.slug).forEach(t => { %><option value="<%= t.id %>" <%= match.homeTeamId === t.id ? 'selected' : '' %>><%= t.name %></option><% }) %></optgroup><% }) %>
+      </select></div>
+    <div class="field"><label for="awayTeamId">Visitante</label>
+      <select id="awayTeamId" name="awayTeamId" required><option value="">Elige un club</option>
+        <% CATEGORIES.forEach(c => { %><optgroup label="<%= c.name %>"><% teams.filter(t => t.category === c.slug).forEach(t => { %><option value="<%= t.id %>" <%= match.awayTeamId === t.id ? 'selected' : '' %>><%= t.name %></option><% }) %></optgroup><% }) %>
+      </select></div>
+  </div>
+  <div class="grid-3">
+    <div class="field"><label for="date">Día</label><input id="date" type="date" name="date" value="<%= match.date || '' %>"></div>
+    <div class="field"><label for="time">Hora</label><input id="time" type="time" name="time" value="<%= match.time || '' %>"></div>
+    <div class="field"><label for="venue">Cancha</label><input id="venue" type="text" name="venue" value="<%= match.venue || '' %>"></div>
+  </div>
+  <p class="muted small">Los dos clubes deben ser de la categoría elegida. El resultado y el estado se registran en la hoja de vocalía.</p>
+  <div class="form-actions"><button class="btn btn-primary"><%- icon('check', 16) %>Guardar</button><a class="btn" href="/partidos">Cancelar</a></div>
+</form>

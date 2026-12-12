@@ -1,0 +1,14 @@
+<form class="form panel panel-body" method="post" action="/sanciones" style="max-width:680px">
+  <% if (error) { %><div class="error" role="alert"><%= error %></div><% } %>
+  <div class="field"><label for="teamId">Club sancionado</label>
+    <select id="teamId" name="teamId" required><option value="">Elige un club</option><% teams.forEach(t => { %><option value="<%= t.id %>" <%= s.teamId === t.id ? 'selected' : '' %>><%= t.name %></option><% }) %></select></div>
+  <div class="field"><label for="person">Persona o equipo sancionado</label><input id="person" type="text" name="person" value="<%= s.person %>" required maxlength="100" placeholder="Ej.: Jugador #8, delegado, hinchada"></div>
+  <div class="field"><label for="reason">Motivo y artículo</label><textarea id="reason" name="reason" required maxlength="300" placeholder="Ej.: Art. 82 – insultos del delegado a la mesa"><%= s.reason %></textarea></div>
+  <div class="grid-3">
+    <div class="field"><label for="matchesSuspended">Partidos de suspensión</label><input id="matchesSuspended" type="number" name="matchesSuspended" min="0" max="99" value="<%= s.matchesSuspended %>"></div>
+    <div class="field"><label for="fine">Multa (USD)</label><input id="fine" type="number" name="fine" min="0" step="0.01" value="<%= s.fine %>"></div>
+    <div class="field"><label for="pointsLost">Puntos que pierde</label><input id="pointsLost" type="number" name="pointsLost" min="0" step="1" value="<%= s.pointsLost %>"></div>
+  </div>
+  <p class="muted small">Referencias: Art. 82 insultos $5 / $10 / $15 y −3 puntos las dos primeras veces · Art. 84-85 gresca general: 1 año y pérdida de garantía · Art. 46 no presentación: $5 + 50 % del arbitraje.</p>
+  <div class="form-actions"><button class="btn btn-primary"><%- icon('check', 16) %>Registrar sanción</button><a class="btn" href="/sanciones">Cancelar</a></div>
+</form>

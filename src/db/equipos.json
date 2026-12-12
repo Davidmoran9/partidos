@@ -1,0 +1,268 @@
+[
+ {
+  "id": "max-1",
+  "name": "NUEVA GENERACIÓN",
+  "category": "Categoría Máxima",
+  "delegate": "Delegado Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "max-2",
+  "name": "PROYECCION JUVENIL",
+  "category": "Categoría Máxima",
+  "delegate": "Delegado Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "max-3",
+  "name": "SANTOS FC",
+  "category": "Categoría Máxima",
+  "delegate": "Delegado Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "max-4",
+  "name": "SEIS DE DICIEMBRE B",
+  "category": "Categoría Máxima",
+  "delegate": "Delegado Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "max-5",
+  "name": "SOCCER BOYS",
+  "category": "Categoría Máxima",
+  "delegate": "Delegado Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "max-6",
+  "name": "RED SKULL",
+  "category": "Categoría Máxima",
+  "delegate": "Delegado Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "max-7",
+  "name": "BOCA JR",
+  "category": "Categoría Máxima",
+  "delegate": "Delegado Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "max-8",
+  "name": "SEIS DE DICIEMBRE A",
+  "category": "Categoría Máxima",
+  "delegate": "Delegado Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "max-9",
+  "name": "AUCAS",
+  "category": "Categoría Máxima",
+  "delegate": "Delegado Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "max-10",
+  "name": "J.R",
+  "category": "Categoría Máxima",
+  "delegate": "Delegado Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "max-11",
+  "name": "BORUSSIA DORTMUND FC",
+  "category": "Categoría Máxima",
+  "delegate": "Delegado Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "max-12",
+  "name": "ATLETICO DE MADRID",
+  "category": "Categoría Máxima",
+  "delegate": "Delegado Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "pri-1",
+  "name": "MANCHESTER CITY",
+  "category": "Categoría Primera",
+  "delegate": "Delegado Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "pri-2",
+  "name": "FC FRANCIA",
+  "category": "Categoría Primera",
+  "delegate": "Delegado Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "pri-3",
+  "name": "ALIANZA LOJANA",
+  "category": "Categoría Primera",
+  "delegate": "Delegado Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "pri-4",
+  "name": "OLYMPIQUE MARCELLA",
+  "category": "Categoría Primera",
+  "delegate": "Delegado Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "pri-5",
+  "name": "AMERICA",
+  "category": "Categoría Primera",
+  "delegate": "Delegado Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "pri-6",
+  "name": "URUGUAY",
+  "category": "Categoría Primera",
+  "delegate": "Delegado Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "pri-7",
+  "name": "FC FORTALEZA",
+  "category": "Categoría Primera",
+  "delegate": "Delegado Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "pri-8",
+  "name": "J.B.T",
+  "category": "Categoría Primera",
+  "delegate": "Delegado Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "pri-9",
+  "name": "SEIS DE DICIEMBRE C",
+  "category": "Categoría Primera",
+  "delegate": "Delegado Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "pri-10",
+  "name": "JUVENTUS",
+  "category": "Categoría Primera",
+  "delegate": "Delegado Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "pri-11",
+  "name": "ATLETICO JUVENIL",
+  "category": "Categoría Primera",
+  "delegate": "Delegado Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "pri-12",
+  "name": "FURIA",
+  "category": "Categoría Primera",
+  "delegate": "Delegado Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "pri-13",
+  "name": "REAL JUVENIL",
+  "category": "Categoría Primera",
+  "delegate": "Delegado Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "pri-14",
+  "name": "BORUSSIA DORTMUND JR",
+  "category": "Categoría Primera",
+  "delegate": "Delegado Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "pri-15",
+  "name": "THE FAMILY",
+  "category": "Categoría Primera",
+  "delegate": "Delegado Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "fem-1",
+  "name": "REAL JUVENIL",
+  "category": "Categoría Femenino",
+  "delegate": "Delegada Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "fem-2",
+  "name": "MANCHESTER CITY FEM",
+  "category": "Categoría Femenino",
+  "delegate": "Delegada Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "fem-3",
+  "name": "JUVENTUS",
+  "category": "Categoría Femenino",
+  "delegate": "Delegada Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "fem-4",
+  "name": "SEIS DE DICIEMBRE A",
+  "category": "Categoría Femenino",
+  "delegate": "Delegada Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "fem-5",
+  "name": "WANDERS",
+  "category": "Categoría Femenino",
+  "delegate": "Delegada Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "fem-6",
+  "name": "FURIA",
+  "category": "Categoría Femenino",
+  "delegate": "Delegada Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "fem-7",
+  "name": "ATLETICO JUVENIL F",
+  "category": "Categoría Femenino",
+  "delegate": "Delegada Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "fem-8",
+  "name": "SEIS DE DICIEMBRE B",
+  "category": "Categoría Femenino",
+  "delegate": "Delegada Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "fem-9",
+  "name": "ATLETICO MADRID",
+  "category": "Categoría Femenino",
+  "delegate": "Delegada Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "fem-10",
+  "name": "URUGUAY",
+  "category": "Categoría Femenino",
+  "delegate": "Delegada Oficial",
+  "guaranteePaid": true
+ },
+ {
+  "id": "fem-11",
+  "name": "ATLETICO BILBAO",
+  "category": "Categoría Femenino",
+  "delegate": "Delegada Oficial",
+  "guaranteePaid": true
+ }
+]

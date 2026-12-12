@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#04261c">
+  <title>Marcador · Liga El Mirador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="/static/css/tv.css?v=<%= assetV %>">
+</head>
+<body class="tv" data-seconds="<%= seconds %>">
+<div class="pitch" aria-hidden="true"></div>
+<header class="tv-head">
+  <div class="tv-brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l15 5v12c0 9-6 15-15 19C11 34 5 28 5 19V7z" fill="#0d6b52" stroke="#f7b92f" stroke-width="1.6"/><path d="M12.5 26v-6M20 26V13.5M27.5 26v-9" stroke="#f7b92f" stroke-width="3.6" stroke-linecap="round"/></svg>
+    <div><b>Liga Barrial «El Mirador»</b><span>Microfútbol · Barrio El Mirador Alto · Quito</span></div>
+  </div>
+  <div class="tv-clock"><b id="clock">--:--</b><span id="today"></span></div>
+</header>
+
+<main class="tv-stage">
+  <% if (upcoming.length) { %>
+  <section class="slide" data-title="Próximos partidos">
+    <h1>Próximos partidos</h1>
+    <div class="fixtures">
+      <% upcoming.forEach(m => { %>
+        <div class="fx">
+          <span class="fx-meta"><%= m.category === 'maxima' ? 'Máxima' : m.category === 'primera' ? 'Primera' : 'Femenino' %> · F<%= m.round %><br><%= m.date ? dateEs(m.date) : 'Por fijar' %><%= m.time ? ' · ' + m.time : '' %></span>
+          <span class="fx-team r"><%= m.home.name %> <%- crest(m.home, 56) %></span>
+          <span class="fx-vs">vs</span>
+          <span class="fx-team"><%- crest(m.away, 56) %> <%= m.away.name %></span>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+  <% } %>
+
+  <% if (recent.length) { %>
+  <section class="slide" data-title="Resultados">
+    <h1>Últimos resultados</h1>
+    <div class="fixtures">
+      <% recent.forEach(m => { const hw = m.homeScore > m.awayScore, aw = m.awayScore > m.homeScore; %>
+        <div class="fx">
+          <span class="fx-meta"><%= m.category === 'maxima' ? 'Máxima' : m.category === 'primera' ? 'Primera' : 'Femenino' %> · F<%= m.round %></span>
+          <span class="fx-team r <%= hw ? 'win' : '' %>"><%= m.home.name %> <%- crest(m.home, 56) %></span>
+          <span class="fx-score"><b><%= m.homeScore %></b><i>:</i><b><%= m.awayScore %></b></span>
+          <span class="fx-team <%= aw ? 'win' : '' %>"><%- crest(m.away, 56) %> <%= m.away.name %></span>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+  <% } %>
+
+  <% tables.forEach(t => { %>
+  <section class="slide" data-title="<%= t.cat.short %>">
+    <h1>Posiciones · <%= t.cat.name.replace('Categoría ', '') %></h1>
+    <table class="tv-table">
+      <thead><tr><th></th><th>Club</th><th>PJ</th><th>DG</th><th>Pts</th></tr></thead>
+      <tbody>
+        <% t.rows.slice(0, 8).forEach(r => { %>
+          <tr class="<%= r.zone %>">
+            <td class="p"><%= r.pos %></td>
+            <td class="c"><%- crest(r.team, 46) %><span><%= r.team.name %></span></td>
+            <td><%= r.pj %></td><td><%= r.gd > 0 ? '+' + r.gd : r.gd %></td><td class="pts"><%= r.pts + r.bonus %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+    <p class="tv-note"><%= t.played %> de <%= t.total %> partidos jugados · clasifican los <%= t.cat.direct %> primeros por etapa</p>
+  </section>
+  <% }) %>
+
+  <% if (scorers.length) { %>
+  <section class="slide" data-title="Goleadores">
+    <h1>Goleadores</h1>
+    <ol class="goals">
+      <% scorers.forEach((p, i) => { %>
+        <li><span class="r"><%= i + 1 %></span><%- crest(p.team, 46) %><span class="n"><%= p.name %><small><%= p.team.name %></small></span><b><%= p.goals %></b></li>
+      <% }) %>
+    </ol>
+  </section>
+  <% } %>
+</main>
+
+<footer class="tv-foot">
+  <div class="dots" id="dots"></div>
+  <span class="hint">F pantalla completa · Espacio pausa · ← → cambia</span>
+  <div class="progress"><i id="progress"></i></div>
+</footer>
+<script src="/static/js/tv.js?v=<%= assetV %>"></script>
+</body>
+</html>

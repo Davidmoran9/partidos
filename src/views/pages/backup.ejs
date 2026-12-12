@@ -1,0 +1,30 @@
+<p class="page-intro">Todo el campeonato vive en un archivo en el servidor. Descarga un respaldo seguido: en el plan gratuito de Render el disco se borra al reiniciar o redesplegar, y este archivo es tu copia de seguridad.</p>
+<div class="dash">
+  <div>
+    <section class="panel">
+      <div class="panel-head"><h2>Descargar respaldo</h2></div>
+      <div class="panel-body stack">
+        <dl class="kv"><dt>Clubes</dt><dd><%= counts.equipos %></dd><dt>Jugadores</dt><dd><%= counts.jugadores %></dd><dt>Partidos</dt><dd><%= counts.partidos %></dd><dt>Documentos firmados</dt><dd><%= counts.documentos %></dd></dl>
+        <a class="btn btn-primary" href="/respaldo/descargar"><%- icon('download', 16) %>Descargar respaldo (.json)</a>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Restaurar desde un respaldo</h2></div>
+      <form class="panel-body form" method="post" action="/respaldo/restaurar" data-confirm="Esto reemplaza TODOS los datos actuales por los del archivo. ¿Continuar?">
+        <div class="field"><label for="restore-file">Archivo de respaldo</label><input id="restore-file" type="file" accept="application/json,.json"><span class="hint" id="restore-name"></span></div>
+        <input type="hidden" name="data" id="restore-data">
+        <div><button class="btn btn-danger" id="restore-btn" disabled><%- icon('upload', 16) %>Restaurar</button></div>
+      </form>
+    </section>
+  </div>
+  <aside class="rail">
+    <section class="panel">
+      <div class="panel-head"><h2>Volver a los datos de ejemplo</h2></div>
+      <form class="panel-body form" method="post" action="/respaldo/restablecer">
+        <p class="muted small">Borra el campeonato y deja los clubes, el reglamento y los datos de ejemplo originales, con un calendario nuevo.</p>
+        <div class="field"><label for="confirmar">Escribe RESTABLECER para confirmar</label><input id="confirmar" type="text" name="confirmar" autocomplete="off"></div>
+        <div><button class="btn btn-danger"><%- icon('refresh', 16) %>Restablecer</button></div>
+      </form>
+    </section>
+  </aside>
+</div>

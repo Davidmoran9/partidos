@@ -1,0 +1,20 @@
+<div class="row between no-print" style="margin-bottom:1rem">
+  <a class="btn btn-sm" href="/documentos"><%- icon('back', 15) %>Documentos</a>
+  <div class="row">
+    <button class="btn btn-sm" onclick="window.print()"><%- icon('print', 15) %>Imprimir</button>
+    <form class="inline" method="post" action="/documentos/<%= d.id %>/eliminar" data-confirm="¿Eliminar este documento certificado?"><button class="btn btn-sm btn-danger"><%- icon('trash', 15) %>Eliminar</button></form>
+  </div>
+</div>
+<article class="sheet">
+  <div class="letterhead"><b><%= league.name %></b><span class="muted small"><%= league.decree %> · Fundada el <%= league.founded %><br><%= league.sector %></span></div>
+  <div class="mono"><%= d.code %> · <%= dateTimeEs(d.createdAt) %></div>
+  <h1><%= d.title %></h1>
+  <div class="body"><%= d.body %></div>
+  <div class="sign-row">
+    <% [d.signer1, d.signer2].forEach(s => { %><div><% if (s) { %><img src="<%= s.image %>" alt="Firma de <%= s.name %>"><div class="line"><%= s.name %></div><div class="muted small"><%= dateTimeEs(s.signedAt) %></div><% } %></div><% }) %>
+  </div>
+  <div class="seal <%= intact ? 'ok' : 'bad' %>">
+    <b><%= intact ? 'Documento íntegro.' : 'ATENCIÓN: el contenido no coincide con el sello. El documento fue modificado.' %></b><br>
+    Sello SHA-256: <span class="mono"><%= d.hash %></span>
+  </div>
+</article>

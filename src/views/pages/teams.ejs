@@ -1,0 +1,25 @@
+<div class="row between" style="margin-bottom:1rem">
+  <p class="page-intro" style="margin:0">Clubes filiales inscritos (Art. 16 – 19). Garantía Senior $80 · Inscripción Senior $40 · Femenino $35.</p>
+  <a class="btn btn-amber" href="/equipos/nuevo"><%- icon('plus', 16) %>Inscribir club</a>
+</div>
+<section class="panel">
+  <% if (!teams.length) { %><div class="empty"><b>Sin clubes en esta categoría</b>Inscribe el primero.</div><% } else { %>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>Club</th><th>Categoría</th><th>Delegado</th><th class="num">Jugadores</th><th>Garantía</th><th></th></tr></thead>
+    <tbody>
+    <% teams.forEach(t => { const n = count[t.id] || 0; %>
+      <tr>
+        <td><div class="team-cell"><%- crest(t, 32) %><a href="/equipos/<%= t.id %>"><%= t.name %></a></div></td>
+        <td><%= t.category === 'maxima' ? 'Máxima' : t.category === 'primera' ? 'Primera' : 'Femenino' %></td>
+        <td><%= t.delegate %></td>
+        <td class="num"><%= n %><span class="muted small"> / 20</span></td>
+        <td><%- t.guaranteePaid ? '<span class="pill pill-ok">Pagada</span>' : '<span class="pill pill-warn">Pendiente</span>' %></td>
+        <td class="num"><div class="row no-print" style="justify-content:flex-end">
+          <a class="btn btn-sm btn-icon" href="/equipos/<%= t.id %>/editar" aria-label="Editar <%= t.name %>"><%- icon('edit', 15) %></a>
+          <form class="inline" method="post" action="/equipos/<%= t.id %>/eliminar" data-confirm="¿Eliminar <%= t.name %>? Se borran también sus jugadores y partidos."><button class="btn btn-sm btn-icon btn-danger" aria-label="Eliminar <%= t.name %>"><%- icon('trash', 15) %></button></form>
+        </div></td>
+      </tr>
+    <% }) %>
+    </tbody></table></div>
+  <% } %>
+</section>

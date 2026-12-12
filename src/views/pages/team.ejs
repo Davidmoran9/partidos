@@ -1,0 +1,27 @@
+<div class="row between" style="margin-bottom:1rem">
+  <div class="row"><%- crest(t, 56) %><div><h2><%= t.name %></h2><div class="muted"><%= catMeta.name %> · Delegado: <%= t.delegate %> · Garantía <%= t.guaranteePaid ? 'pagada' : 'pendiente' %></div></div></div>
+  <div class="row no-print"><a class="btn" href="/equipos/<%= t.id %>/editar"><%- icon('edit', 16) %>Editar</a><a class="btn btn-amber" href="/jugadores/nuevo?equipo=<%= t.id %>"><%- icon('plus', 16) %>Calificar jugador</a></div>
+</div>
+
+<div class="dash">
+  <div>
+    <section class="panel">
+      <div class="panel-head"><h2>Nómina</h2><span class="muted small"><%= players.length %> de 20 calificados</span></div>
+      <% if (!players.length) { %><div class="empty"><b>Sin jugadores</b>Califica al primero.</div><% } else { %>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>Jugador</th><th>Posición</th><th>Pase</th><th class="num">PJ</th><th class="num">G</th><th class="num">TA</th><th class="num">TR</th></tr></thead><tbody>
+        <% players.forEach(p => { %><tr><td class="strong"><%= p.number %></td><td><a href="/jugadores/<%= p.id %>/editar"><%= p.name %></a></td><td><%= p.position %></td><td><%= p.passType %></td><td class="num"><%= p.played %></td><td class="num strong"><%= p.goals %></td><td class="num"><%= p.yellow %></td><td class="num"><%= p.red %></td></tr><% }) %>
+      </tbody></table></div><% } %>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Partidos</h2></div>
+      <% if (!matches.length) { %><div class="empty">Sin partidos programados.</div><% } else { matches.forEach(m => { %><%- include('../partials/match-row', { m }) %><% }) } %>
+    </section>
+  </div>
+  <aside class="rail">
+    <section class="panel">
+      <div class="panel-head"><h2>Cuenta del club</h2></div>
+      <div class="panel-body"><div class="strip-item" style="margin-bottom:.8rem"><b class="<%= balance >= 0 ? 'pos-ok' : 'neg' %>"><%= money(balance) %></b><span>saldo</span></div>
+      <% if (!tx.length) { %><p class="muted small">Sin movimientos.</p><% } else { %><dl class="kv small"><% tx.forEach(x => { %><dt><%= dateEs(x.date) %></dt><dd style="font-weight:500"><%= x.concept %> <b class="<%= x.type === 'ingreso' ? 'pos-ok' : 'neg' %>"><%= x.type === 'ingreso' ? '+' : '−' %><%= money(x.amount) %></b></dd><% }) %></dl><% } %></div>
+    </section>
+  </aside>
+</div>

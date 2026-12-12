@@ -1,0 +1,19 @@
+<% tables.forEach(t => { %>
+<script type="application/json" id="share-<%= t.cat.slug %>"><%- t.share %></script>
+<section class="panel">
+  <div class="panel-head">
+    <h2><%= t.cat.name %> · Etapa 1</h2>
+    <span class="muted small"><%= t.played %> de <%= t.total %> partidos jugados</span>
+    <button type="button" class="btn btn-sm btn-amber no-print" data-share="share-<%= t.cat.slug %>"><%- icon('upload', 15) %>Compartir tabla</button>
+    <button class="btn btn-sm no-print" onclick="window.print()"><%- icon('print', 15) %>Imprimir</button>
+  </div>
+  <p class="panel-body muted small" style="padding-bottom:0"><%= t.cat.description %></p>
+  <%- include('../partials/standings-table', { rows: t.rows }) %>
+  <div class="legend">
+    <span><i style="background:var(--em-700)"></i>Clasifica directo (<%= t.cat.direct %> primeros)</span>
+    <span><i style="background:var(--am-400)"></i>Pelea la acumulada (hasta <%= t.cat.total %>)</span>
+    <% if (t.cat.relegation) { %><span><i style="background:var(--rd-100);border:1px solid #f3b9af"></i>Zona de descenso (<%= t.cat.relegation %> últimos)</span><% } %>
+    <span>Bonificación de etapa: 1.º +1 · 2.º +0,5, se otorga al terminar todos los partidos de la etapa<%= t.stageComplete ? '' : ' (pendiente)' %>.</span>
+  </div>
+</section>
+<% }) %>

@@ -1,0 +1,59 @@
+<div class="strip">
+  <% progress.forEach(p => { %>
+    <div class="strip-item"><b><span data-count="<%= p.played %>"><%= p.played %></span><span style="font-weight:500"> / <%= p.total %></span></b><span><%= p.cat.short %> · partidos jugados</span><div class="bar" aria-hidden="true"><i style="width:<%= p.pct %>%"></i></div></div>
+  <% }) %>
+  <div class="strip-item"><b class="<%= totals.balance >= 0 ? 'pos-ok' : 'neg' %>" data-count="<%= totals.balance.toFixed(2) %>" data-money><%= money(totals.balance) %></b><span>en caja</span></div>
+</div>
+
+<% if (unsigned || suspended.length || pendingFines.length) { %>
+<div class="stack" style="margin-bottom:1.25rem">
+  <div>
+    <% if (unsigned) { %><div class="alertline"><%- icon('pen', 18) %><span><b><%= unsigned %></b> acta<%= unsigned === 1 ? '' : 's' %> jugada<%= unsigned === 1 ? '' : 's' %> sin las 4 firmas (Art. 60.k).</span><a class="btn btn-sm" style="margin-left:auto" href="/vocalia">Revisar</a></div><% } %>
+    <% suspended.forEach(p => { %><div class="alertline"><%- icon('alert', 18) %><span><b><%= p.name %></b> (<%= p.team.name %>) completó <%= p.yellow %> amarillas: 1 partido de suspensión (Art. 75).</span></div><% }) %>
+    <% if (pendingFines.length) { %><div class="alertline"><%- icon('wallet', 18) %><span><b><%= money(pendingTotal) %></b> en <%= pendingFines.length %> multa<%= pendingFines.length === 1 ? '' : 's' %> por cobrar.</span><a class="btn btn-sm" style="margin-left:auto" href="/sanciones">Ver sanciones</a></div><% } %>
+  </div>
+</div>
+<% } %>
+
+<div class="dash">
+  <div>
+    <section class="panel">
+      <div class="panel-head"><h2>Próximos partidos</h2><a class="btn btn-sm" href="/partidos"><%- icon('calendar', 15) %>Todo el calendario</a></div>
+      <% if (!upcoming.length) { %><div class="empty"><b>No hay partidos por jugar</b>Programa uno o regenera el calendario desde Partidos.</div>
+      <% } else { upcoming.forEach(m => { %><%- include('../partials/match-row', { m }) %><% }) } %>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Últimos resultados</h2></div>
+      <% if (!recent.length) { %><div class="empty"><b>Aún no hay resultados</b>Abre la vocalía de un partido, registra goles y firmas, y aparecerá aquí.</div>
+      <% } else { recent.forEach(m => { %><%- include('../partials/match-row', { m }) %><% }) } %>
+    </section>
+  </div>
+
+  <aside class="rail">
+    <section class="panel">
+      <div class="panel-head"><h2>Posiciones · <%= tableCat.short %></h2><a class="btn btn-sm" href="/posiciones">Completa</a></div>
+      <%- include('../partials/standings-table', { rows: table.rows.slice(0, 8), compact: true }) %>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Goleadores</h2><a class="btn btn-sm" href="/goleadores">Ver todos</a></div>
+      <% if (!scorers.length) { %><div class="empty">Sin goles registrados.</div><% } else { %>
+      <table class="tbl"><tbody>
+        <% scorers.forEach(p => { %><tr><td><div class="team-cell"><%- crest(p.team, 26) %><div><div><%= p.name %></div><div class="muted small" style="font-weight:400"><%= p.team.name %></div></div></div></td><td class="num"><span class="pts"><%= p.goals %></span></td></tr><% }) %>
+      </tbody></table><% } %>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Tesorería</h2><a class="btn btn-sm" href="/tesoreria">Abrir</a></div>
+      <div class="panel-body">
+        <dl class="kv">
+          <dt>Ingresos</dt><dd class="pos-ok"><%= money(totals.income) %></dd>
+          <dt>Egresos</dt><dd class="neg"><%= money(totals.expense) %></dd>
+          <dt>Saldo</dt><dd><%= money(totals.balance) %></dd>
+          <dt>Multas por cobrar</dt><dd><%= money(pendingTotal) %></dd>
+        </dl>
+      </div>
+    </section>
+  </aside>
+</div>

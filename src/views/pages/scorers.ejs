@@ -1,0 +1,33 @@
+<p class="page-intro">Tabla oficial de goleadores (Art. 36.c). Los goles se suman solos desde las hojas de vocalía; el ajuste manual sirve para goles anteriores al sistema.</p>
+<section class="panel">
+  <% if (!rows.length) { %><div class="empty"><b>Aún no hay goleadores</b>Registra goles en la vocalía de un partido.</div><% } else { %>
+  <div class="tbl-wrap"><table class="tbl stagger">
+    <thead><tr><th style="width:50px">#</th><th>Jugador</th><th>Club</th><th class="num">PJ</th><th class="num">Goles</th><th class="no-print num">Ajuste manual</th></tr></thead>
+    <tbody>
+    <% rows.forEach(p => { %>
+      <tr>
+        <td><span class="pos <%= p.rank === 1 ? 'dir' : p.rank <= 3 ? 'acc' : '' %>"><%= p.rank %></span></td>
+        <td class="strong"><%= p.name %> <span class="muted small" style="font-weight:400">#<%= p.number %></span></td>
+        <td><div class="team-cell"><%- crest(p.team, 24) %><%= p.team.name %></div></td>
+        <td class="num"><%= p.played %></td>
+        <td class="num"><span class="pts"><%= p.goals %></span></td>
+        <td class="num no-print"><div class="row" style="justify-content:flex-end">
+          <form class="inline" method="post" action="/goleadores/<%= p.id %>/ajustar"><input type="hidden" name="delta" value="-1"><button class="btn btn-sm btn-icon" aria-label="Quitar un gol a <%= p.name %>">−</button></form>
+          <form class="inline" method="post" action="/goleadores/<%= p.id %>/ajustar"><input type="hidden" name="delta" value="1"><button class="btn btn-sm btn-icon" aria-label="Sumar un gol a <%= p.name %>"><%- icon('plus', 15) %></button></form>
+        </div></td>
+      </tr>
+    <% }) %>
+    </tbody></table></div>
+  <% } %>
+</section>
+<% if (candidates.length) { %>
+<section class="panel no-print">
+  <div class="panel-head"><h2>Sumar goles a un jugador</h2></div>
+  <form class="panel-body filters" method="post" action="/goleadores/agregar" style="margin:0">
+    <div class="field" style="min-width:280px"><label for="playerId">Jugador</label>
+      <select id="playerId" name="playerId"><% candidates.forEach(p => { %><option value="<%= p.id %>"><%= p.team.name %> · #<%= p.number %> <%= p.name %></option><% }) %></select></div>
+    <div class="field" style="min-width:90px;max-width:110px"><label for="goals">Goles</label><input id="goals" type="number" name="goals" min="1" max="50" value="1"></div>
+    <button class="btn btn-primary"><%- icon('plus', 16) %>Sumar</button>
+  </form>
+</section>
+<% } %>

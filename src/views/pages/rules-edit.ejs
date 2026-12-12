@@ -1,0 +1,11 @@
+<form class="form panel panel-body" method="post" action="/reglamento" style="max-width:900px">
+  <p class="muted">Formato: <span class="mono">CAPÍTULO I: TÍTULO</span> abre un capítulo y cada artículo empieza con <span class="mono">Art. 19.- texto</span>. Así la lectura y la búsqueda siguen funcionando.</p>
+  <div class="field"><label for="rules">Texto del reglamento</label><textarea id="rules" name="rules" rows="26" style="font:400 .85rem/1.5 ui-monospace,Consolas,monospace"><%= rules %></textarea></div>
+  <div class="form-actions">
+    <button class="btn btn-primary"><%- icon('check', 16) %>Guardar reglamento</button>
+    <a class="btn" href="/reglamento">Cancelar</a>
+  </div>
+</form>
+<form class="inline" method="post" action="/reglamento/restaurar" data-confirm="Se reemplaza el texto actual por el reglamento oficial 2026–2027. ¿Continuar?" style="display:block;margin-top:1rem">
+  <button class="btn btn-danger"><%- icon('refresh', 16) %>Restaurar reglamento oficial 2026–2027</button>
+</form>

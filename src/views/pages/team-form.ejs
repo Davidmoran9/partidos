@@ -1,0 +1,21 @@
+<form class="form panel panel-body" method="post" action="<%= t.id ? '/equipos/' + t.id : '/equipos' %>" style="max-width:640px">
+  <% if (error) { %><div class="error" role="alert"><%= error %></div><% } %>
+  <div class="field"><label for="name">Nombre del club</label><input id="name" type="text" name="name" value="<%= t.name %>" required maxlength="60" autofocus></div>
+  <div class="grid-2">
+    <div class="field"><label for="category">Categoría</label>
+      <select id="category" name="category"><% CATEGORIES.forEach(c => { %><option value="<%= c.slug %>" <%= t.category === c.slug ? 'selected' : '' %>><%= c.name %></option><% }) %></select>
+      <% if (t.id) { %><span class="hint">Un club con partidos no cambia de categoría.</span><% } %></div>
+    <div class="field"><label for="delegate">Delegado</label><input id="delegate" type="text" name="delegate" value="<%= t.delegate %>" maxlength="80"></div>
+  </div>
+  <label class="check"><input type="checkbox" name="guaranteePaid" <%= t.guaranteePaid ? 'checked' : '' %>>Garantía pagada (Art. 19: Senior $80)</label>
+  <div class="field"><span class="lbl">Escudo (opcional)</span>
+    <div class="row">
+      <%- crest(t, 56) %>
+      <input type="file" accept="image/*" data-image-to="logo" data-preview="logo-prev" data-max="160">
+      <% if (t.logo) { %><button type="button" class="btn btn-sm" data-clear-image="logo" data-preview="logo-prev">Quitar escudo</button><% } %>
+    </div>
+    <img id="logo-prev" class="crest crest-img" style="--s:56px" hidden alt="Vista previa del escudo">
+    <input type="hidden" id="logo" name="logo" value="">
+    <span class="hint">Sin escudo se muestra un círculo con las iniciales del club.</span></div>
+  <div class="form-actions"><button class="btn btn-primary"><%- icon('check', 16) %>Guardar club</button><a class="btn" href="/equipos">Cancelar</a></div>
+</form>
