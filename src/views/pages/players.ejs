@@ -3,7 +3,7 @@
     <select id="f-equipo" name="equipo" onchange="this.form.submit()"><option value="">Todos los clubes</option><% teams.forEach(t => { %><option value="<%= t.id %>" <%= equipo === t.id ? 'selected' : '' %>><%= t.name %></option><% }) %></select></div>
   <div class="field" style="min-width:240px"><label for="f-q">Buscar</label><input id="f-q" type="search" name="q" value="<%= q %>" placeholder="Nombre, cédula o número"></div>
   <button class="btn"><%- icon('search', 16) %>Buscar</button>
-  <a class="btn btn-amber" style="margin-left:auto" href="/jugadores/nuevo<%= equipo ? '?equipo=' + equipo : '' %>"><%- icon('plus', 16) %>Calificar jugador</a>
+  <a class="btn btn-accent" style="margin-left:auto" href="/jugadores/nuevo<%= equipo ? '?equipo=' + equipo : '' %>"><%- icon('plus', 16) %>Calificar jugador</a>
 </form>
 <section class="panel">
   <% if (!players.length) { %><div class="empty"><b>No hay jugadores</b>Califica uno o cambia el filtro.</div><% } else { %>

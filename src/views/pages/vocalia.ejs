@@ -12,7 +12,7 @@ const sides = [
 %>
 <div class="row between no-print" style="margin-bottom:1rem">
   <a class="btn btn-sm" href="/vocalia"><%- icon('back', 15) %>Hojas de vocalía</a>
-  <div class="row"><%- statusPill(m.status) %><button type="button" class="btn btn-sm btn-amber" data-share="share-data"><%- icon('upload', 15) %>Compartir resultado</button><button type="button" class="btn btn-sm" onclick="window.print()"><%- icon('print', 15) %>Imprimir acta</button></div>
+  <div class="row"><%- statusPill(m.status) %><button type="button" class="btn btn-sm btn-accent" data-share="share-data"><%- icon('upload', 15) %>Compartir resultado</button><button type="button" class="btn btn-sm" onclick="window.print()"><%- icon('print', 15) %>Imprimir acta</button></div>
 </div>
 
 <script type="application/json" id="share-data"><%- share %></script>
@@ -58,11 +58,11 @@ const sides = [
         <% s.players.slice().sort((a, b) => Number(a.number) - Number(b.number)).forEach(p => { const r = saved[p.id] || {}; const susp = p.yellow > 0 && p.yellow % 4 === 0; %>
           <tr>
             <td class="n"><%= p.number %></td>
-            <td><%= p.name %><% if (susp) { %> <span class="pill pill-bad" title="4 amarillas acumuladas (Art. 75)">Suspendido</span><% } else if (p.yellowsToNext === 1 && p.yellow > 0) { %> <span class="pill pill-warn" title="Una amarilla más y cumple suspensión">3 TA</span><% } %></td>
-            <td class="played"><input type="checkbox" name="<%= s.key %>[<%= p.id %>][played]" <%= r.played ? 'checked' : '' %> aria-label="Jugó <%= p.name %>"></td>
-            <td class="center"><input type="number" inputmode="numeric" min="0" max="30" data-goals="<%= s.key %>" name="<%= s.key %>[<%= p.id %>][goals]" value="<%= r.goals || '' %>" placeholder="0" aria-label="Goles de <%= p.name %>"></td>
-            <td class="center yc"><input type="number" inputmode="numeric" min="0" max="2" name="<%= s.key %>[<%= p.id %>][yellow]" value="<%= r.yellow || '' %>" placeholder="0" aria-label="Amarillas de <%= p.name %>"></td>
-            <td class="center rc"><input type="number" inputmode="numeric" min="0" max="1" name="<%= s.key %>[<%= p.id %>][red]" value="<%= r.red || '' %>" placeholder="0" aria-label="Roja de <%= p.name %>"></td>
+            <td class="pname"><%= p.name %><% if (susp) { %> <span class="pill pill-bad" title="4 amarillas acumuladas (Art. 75)">Suspendido</span><% } else if (p.yellowsToNext === 1 && p.yellow > 0) { %> <span class="pill pill-warn" title="Una amarilla más y cumple suspensión">3 TA</span><% } %></td>
+            <td class="played" data-label="Jugó"><input type="checkbox" name="<%= s.key %>[<%= p.id %>][played]" <%= r.played ? 'checked' : '' %> aria-label="Jugó <%= p.name %>"></td>
+            <td class="center" data-label="Gol"><input type="number" inputmode="numeric" min="0" max="30" data-goals="<%= s.key %>" name="<%= s.key %>[<%= p.id %>][goals]" value="<%= r.goals || '' %>" placeholder="0" aria-label="Goles de <%= p.name %>"></td>
+            <td class="center yc" data-label="Amarilla"><input type="number" inputmode="numeric" min="0" max="2" name="<%= s.key %>[<%= p.id %>][yellow]" value="<%= r.yellow || '' %>" placeholder="0" aria-label="Amarillas de <%= p.name %>"></td>
+            <td class="center rc" data-label="Roja"><input type="number" inputmode="numeric" min="0" max="1" name="<%= s.key %>[<%= p.id %>][red]" value="<%= r.red || '' %>" placeholder="0" aria-label="Roja de <%= p.name %>"></td>
           </tr>
         <% }) %>
         </tbody>

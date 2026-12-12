@@ -11,7 +11,7 @@
     <form class="inline" method="post" action="/partidos/generar" data-confirm="Se rehace el calendario de la categoría. Los partidos ya jugados se conservan; los programados se reemplazan. ¿Continuar?">
       <input type="hidden" name="category" value="<%= activeCat %>"><button class="btn"><%- icon('refresh', 16) %>Regenerar calendario</button>
     </form><% } %>
-    <a class="btn btn-amber" href="/partidos/nuevo"><%- icon('plus', 16) %>Programar partido</a>
+    <a class="btn btn-accent" href="/partidos/nuevo"><%- icon('plus', 16) %>Programar partido</a>
   </div>
 </div>
 

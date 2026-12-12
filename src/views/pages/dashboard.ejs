@@ -1,9 +1,12 @@
-<div class="strip">
-  <% progress.forEach(p => { %>
-    <div class="strip-item"><b><span data-count="<%= p.played %>"><%= p.played %></span><span style="font-weight:500"> / <%= p.total %></span></b><span><%= p.cat.short %> · partidos jugados</span><div class="bar" aria-hidden="true"><i style="width:<%= p.pct %>%"></i></div></div>
-  <% }) %>
-  <div class="strip-item"><b class="<%= totals.balance >= 0 ? 'pos-ok' : 'neg' %>" data-count="<%= totals.balance.toFixed(2) %>" data-money><%= money(totals.balance) %></b><span>en caja</span></div>
-</div>
+<% if (upcoming.length) { const n = upcoming[0]; %>
+<section class="next" aria-label="Próximo partido">
+  <div class="meta"><b>Próximo partido</b><span><%= n.category === 'maxima' ? 'Máxima' : n.category === 'primera' ? 'Primera' : 'Femenino' %> · Fecha <%= n.round %></span><span><%= n.date ? dateEs(n.date) + (n.time ? ' · ' + n.time : '') : 'Fecha y hora por fijar' %></span></div>
+  <div class="club"><%- crest(n.home, 56) %><span><%= n.home.name %></span></div>
+  <div class="vs">VS</div>
+  <div class="club away"><span><%= n.away.name %></span><%- crest(n.away, 56) %></div>
+  <div class="go"><a class="btn btn-accent" href="/vocalia/<%= n.id %>"><%- icon('clipboard', 16) %>Abrir hoja de vocalía</a></div>
+</section>
+<% } %>
 
 <% if (unsigned || suspended.length || pendingFines.length) { %>
 <div class="stack" style="margin-bottom:1.25rem">
@@ -32,6 +35,13 @@
 
   <aside class="rail">
     <section class="panel">
+      <div class="panel-head"><h2>Avance del campeonato</h2></div>
+      <div class="panel-body stack">
+        <% progress.forEach(p => { %><div><div class="row between small"><b><%= p.cat.short %></b><span class="muted"><%= p.played %> de <%= p.total %> partidos</span></div><div class="bar" style="margin-top:.35rem" aria-hidden="true"><i style="width:<%= p.pct %>%"></i></div></div><% }) %>
+      </div>
+    </section>
+
+    <section class="panel">
       <div class="panel-head"><h2>Posiciones · <%= tableCat.short %></h2><a class="btn btn-sm" href="/posiciones">Completa</a></div>
       <%- include('../partials/standings-table', { rows: table.rows.slice(0, 8), compact: true }) %>
     </section>
@@ -50,7 +60,7 @@
         <dl class="kv">
           <dt>Ingresos</dt><dd class="pos-ok"><%= money(totals.income) %></dd>
           <dt>Egresos</dt><dd class="neg"><%= money(totals.expense) %></dd>
-          <dt>Saldo</dt><dd><%= money(totals.balance) %></dd>
+          <dt>Saldo en caja</dt><dd class="<%= totals.balance >= 0 ? 'pos-ok' : 'neg' %>"><%= money(totals.balance) %></dd>
           <dt>Multas por cobrar</dt><dd><%= money(pendingTotal) %></dd>
         </dl>
       </div>

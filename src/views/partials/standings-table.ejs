@@ -1,11 +1,11 @@
 <div class="tbl-wrap">
-  <table class="tbl <%= typeof compact !== 'undefined' && compact ? '' : 'stagger' %>">
+  <table class="tbl <%= ''  %>">
     <thead><tr>
       <th style="width:44px">#</th><th>Club</th>
       <th class="num" title="Partidos jugados">PJ</th>
       <% if (!(typeof compact !== 'undefined' && compact)) { %><th class="num" title="Ganados">PG</th><th class="num" title="Empatados">PE</th><th class="num" title="Perdidos">PP</th><th class="num" title="Goles a favor">GF</th><th class="num" title="Goles en contra">GC</th><% } %>
       <th class="num" title="Diferencia de goles">DG</th>
-      <% if (!(typeof compact !== 'undefined' && compact)) { %><th class="num" title="Bonificación de etapa (1.º +1, 2.º +0,5)">Bon.</th><% } %>
+      <% if (!(typeof compact !== 'undefined' && compact)) { %><th class="num" title="Bonificación de etapa (1.º +1, 2.º +0,5)">Bon.</th><th title="Últimos 5 partidos: G ganado, E empate, P perdido">Forma</th><% } %>
       <th class="num">Pts</th>
     </tr></thead>
     <tbody>
@@ -16,7 +16,7 @@
           <td class="num"><%= r.pj %></td>
           <% if (!(typeof compact !== 'undefined' && compact)) { %><td class="num"><%= r.pg %></td><td class="num"><%= r.pe %></td><td class="num"><%= r.pp %></td><td class="num"><%= r.gf %></td><td class="num"><%= r.gc %></td><% } %>
           <td class="num"><%= r.gd > 0 ? '+' + r.gd : r.gd %></td>
-          <% if (!(typeof compact !== 'undefined' && compact)) { %><td class="num"><%- r.bonus ? `<span class="bonus">+${r.bonus}</span>` : '<span class="muted">–</span>' %></td><% } %>
+          <% if (!(typeof compact !== 'undefined' && compact)) { %><td class="num"><%- r.bonus ? `<span class="bonus">+${r.bonus}</span>` : '<span class="muted">–</span>' %></td><td><span class="form5"><%- r.form.map(f => `<i class="${f}">${f}</i>`).join('') || '<span class="muted small">–</span>' %></span></td><% } %>
           <td class="num"><span class="pts"><%= r.pts + r.bonus %></span><% if (r.deducted) { %> <span class="neg small" title="Puntos descontados por sanción">(−<%= r.deducted %>)</span><% } %></td>
         </tr>
       <% }) %>

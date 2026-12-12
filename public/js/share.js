@@ -1,11 +1,11 @@
 // Tarjetas para compartir (WhatsApp / redes): se dibujan en un canvas y salen como imagen PNG.
 (function () {
   const W = 1080, H = 1350;
-  const EM = '#04261c', EM2 = '#073b2c', EM7 = '#0d6b52', AM = '#f7b92f', MUTE = '#8dbfa9';
-  const D = '"Barlow Semi Condensed", "Arial Narrow", sans-serif', B = '"Barlow", system-ui, sans-serif';
+  const EM = '#0a1f17', EM2 = '#0f3325', EM7 = '#0b6040', AM = '#ffc800', MUTE = '#98b8a8';
+  const D = '"Barlow Condensed", "Arial Narrow", sans-serif', B = '"Barlow", system-ui, sans-serif';
 
   async function fonts() {
-    try { await Promise.all(['700 80px "Barlow Semi Condensed"', '500 40px "Barlow"', '600 40px "Barlow"'].map(f => document.fonts.load(f))); } catch (e) { /* usa la tipografía de respaldo */ }
+    try { await Promise.all(['700 80px "Barlow Condensed"', '500 40px "Barlow"', '600 40px "Barlow"'].map(f => document.fonts.load(f))); } catch (e) { /* usa la tipografía de respaldo */ }
   }
 
   function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }

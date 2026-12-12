@@ -2,10 +2,6 @@
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 
-  // Menú móvil
-  const toggle = () => document.body.classList.toggle('nav-open');
-  $$('[data-nav-toggle]').forEach(b => b.addEventListener('click', toggle));
-
   // Confirmaciones en acciones destructivas
   document.addEventListener('submit', e => {
     const msg = e.target.getAttribute('data-confirm');
@@ -41,6 +37,23 @@
     if (p) p.hidden = true;
   }));
 
+  // Nómina de vocalía: botones − / + grandes para goles y tarjetas (el campo sigue siendo un input normal)
+  $$('.roster input[type=number]').forEach(inp => {
+    const td = inp.closest('td');
+    const wrap = document.createElement('div');
+    wrap.className = 'stepper' + (td.classList.contains('yc') ? ' yc' : '') + (td.classList.contains('rc') ? ' rc' : '');
+    const mk = (txt, label) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = txt; b.setAttribute('aria-label', label); return b; };
+    const minus = mk('−', 'Quitar uno'), plus = mk('+', 'Sumar uno');
+    inp.parentNode.insertBefore(wrap, inp); wrap.append(minus, inp, plus);
+    const set = v => {
+      const lo = Number(inp.min || 0), hi = Number(inp.max || 99);
+      v = Math.max(lo, Math.min(hi, v)); inp.value = v || '';
+      inp.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    minus.addEventListener('click', () => set((parseInt(inp.value, 10) || 0) - 1));
+    plus.addEventListener('click', () => set((parseInt(inp.value, 10) || 0) + 1));
+  });
+
   // Hoja de vocalía: el marcador se sugiere con los goles por jugador.
   const form = $('#vocalia-form');
   if (form) {
@@ -59,21 +72,6 @@
     const reset = $('#score-from-goals');
     if (reset) reset.addEventListener('click', () => { touched = false; refresh(); if (note) note.textContent = 'El marcador se calcula con los goles anotados.'; });
   }
-
-  // Números del resumen: cuentan desde cero al cargar
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  $$('[data-count]').forEach(el => {
-    const end = Number(el.dataset.count), money = el.hasAttribute('data-money');
-    if (reduce || !isFinite(end)) return;
-    const t0 = performance.now(), dur = 900;
-    const fmt = v => money ? (v < 0 ? '-$' : '$') + Math.abs(v).toFixed(2) : String(Math.round(v));
-    const step = t => {
-      const k = Math.min(1, (t - t0) / dur), e = k === 1 ? 1 : 1 - Math.pow(2, -10 * k);
-      el.textContent = fmt(end * e);
-      if (k < 1) requestAnimationFrame(step);
-    };
-    el.textContent = fmt(0); requestAnimationFrame(step);
-  });
 
   // Tesorería: conceptos frecuentes del Art. 19 / 27 / 55
   $$('[data-preset]').forEach(b => b.addEventListener('click', () => {

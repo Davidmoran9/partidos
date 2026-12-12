@@ -1,6 +1,6 @@
 <div class="row between" style="margin-bottom:1rem">
   <div class="row"><%- crest(t, 56) %><div><h2><%= t.name %></h2><div class="muted"><%= catMeta.name %> · Delegado: <%= t.delegate %> · Garantía <%= t.guaranteePaid ? 'pagada' : 'pendiente' %></div></div></div>
-  <div class="row no-print"><a class="btn" href="/equipos/<%= t.id %>/editar"><%- icon('edit', 16) %>Editar</a><a class="btn btn-amber" href="/jugadores/nuevo?equipo=<%= t.id %>"><%- icon('plus', 16) %>Calificar jugador</a></div>
+  <div class="row no-print"><a class="btn" href="/equipos/<%= t.id %>/editar"><%- icon('edit', 16) %>Editar</a><a class="btn btn-accent" href="/jugadores/nuevo?equipo=<%= t.id %>"><%- icon('plus', 16) %>Calificar jugador</a></div>
 </div>
 
 <div class="dash">

@@ -1,30 +1,32 @@
 ---
 name: Gestor Pro · Liga El Mirador
-description: Panel de gestión de liga barrial; la planilla de vocalía hecha pantalla.
+description: Gestión de liga barrial con identidad de periódico deportivo; verde césped, amarillo y rojo de tarjeta.
 colors:
-  emerald-950: "#04261c"
-  emerald-900: "#073b2c"
-  emerald-700: "#0d6b52"
-  emerald-100: "#d9f0e5"
-  amber-400: "#f7b92f"
-  amber-500: "#f2a516"
-  ground: "#f2f5f3"
+  grass-950: "#0a1f17"
+  grass-900: "#0f3325"
+  grass-700: "#0b6040"
+  grass-100: "#ddf0e5"
+  yellow-card: "#ffc800"
+  red-card: "#b3261e"
+  ground: "#f3f5f1"
   paper: "#ffffff"
-  ink: "#0f1f19"
-  ink-muted: "#566660"
-  danger: "#a3200f"
+  ink: "#0e1a14"
+  ink-muted: "#5a6761"
 typography:
-  display: "Barlow Semi Condensed 600/700"
+  display: "Barlow Condensed 600/700, mayúsculas en títulos"
   body: "Barlow 400/500/600, numerales tabulares"
 rounded:
-  control: 8-9px
-  panel: 12px
+  control: 6px
+  tag: 3px
+  panel: 0px
 spacing:
   base: 4px
 ---
 
 # Gestor Pro · Liga El Mirador
 
-Modo Operate. Barra lateral esmeralda profundo de región completa, fondo de trabajo gris verdoso frío, superficies blancas con filas regladas de 1 px. El ámbar solo marca atención o decisión: acción primaria de marcador, bonificación, pendientes, dígitos del tablero. Escudos de club como círculos de color con iniciales. Iconos dibujados con un solo trazo de 1.75.
+Modo Operate. Cabecera verde césped casi negro con las categorías como pestañas y las secciones en una segunda fila pegajosa; sin barra lateral. Superficies planas: paneles cuadrados con regla superior de 3 px, tablas con líneas finas y encabezados pegajosos.
 
-Momentos propios: el tablero de marcador de la hoja de vocalía (dígitos grandes que rebotan al cambiar), el modo marcador de pantalla completa (`/en-vivo`) y las tarjetas de resultado para compartir.
+Los acentos tienen significado deportivo: **amarillo tarjeta** marca atención, acción destacada y pestaña activa; **rojo tarjeta** marca peligro, descenso y derrotas; el **verde césped** es la marca y la clasificación directa. Los marcadores son bloques oscuros con dígitos condensados, iguales en la lista de partidos, el resumen, la hoja de vocalía y el modo marcador.
+
+Datos que informan: forma de los últimos 5 partidos (G/E/P) en la tabla, botones − / + para goles y tarjetas, etiquetas rectangulares pequeñas para estados. Movimiento solo donde comunica estado: pulsar un botón, el dígito del marcador al cambiar.
