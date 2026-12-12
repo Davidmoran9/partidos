@@ -10,9 +10,9 @@
   <p class="panel-body muted small" style="padding-bottom:0"><%= t.cat.description %></p>
   <%- include('../partials/standings-table', { rows: t.rows }) %>
   <div class="legend">
-    <span><i style="background:var(--g-700)"></i>Clasifica directo (<%= t.cat.direct %> primeros)</span>
-    <span><i style="background:var(--y-500)"></i>Pelea la acumulada (hasta <%= t.cat.total %>)</span>
-    <% if (t.cat.relegation) { %><span><i style="background:var(--r-100);border:1px solid #f3b9af"></i>Zona de descenso (<%= t.cat.relegation %> últimos)</span><% } %>
+    <span><i style="background:var(--c-600)"></i>Clasifica directo (<%= t.cat.direct %> primeros)</span>
+    <span><i style="background:var(--v-500)"></i>Pelea la acumulada (hasta <%= t.cat.total %>)</span>
+    <% if (t.cat.relegation) { %><span><i style="background:var(--r-600)"></i>Zona de descenso (<%= t.cat.relegation %> últimos)</span><% } %>
     <span>Bonificación de etapa: 1.º +1 · 2.º +0,5, se otorga al terminar todos los partidos de la etapa<%= t.stageComplete ? '' : ' (pendiente)' %>.</span>
   </div>
 </section>

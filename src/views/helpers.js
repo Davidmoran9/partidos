@@ -51,7 +51,7 @@ function dateTimeEs(iso) {
   return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}, ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 }
 
-const CREST_COLORS = ['#0b6040', '#1e4f8c', '#8a1f3d', '#5b3fa0', '#a14a00', '#0b5563', '#2e6b1f', '#6b2e7a'];
+const CREST_COLORS = ['#2d5bff', '#e8590c', '#0f9d6a', '#7c3aed', '#d6336c', '#0b7285', '#b8860b', '#3b4a85'];
 function initials(name) {
   const w = String(name).replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ0-9. ]/g, '').split(/\s+/).filter(Boolean);
   if (!w.length) return '?';

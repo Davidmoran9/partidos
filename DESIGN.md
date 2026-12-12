@@ -1,32 +1,31 @@
 ---
 name: Gestor Pro · Liga El Mirador
-description: Gestión de liga barrial con identidad de periódico deportivo; verde césped, amarillo y rojo de tarjeta.
+description: Gestión de liga barrial, identidad "Noche de fecha": marino, cobalto y lima eléctrica.
 colors:
-  grass-950: "#0a1f17"
-  grass-900: "#0f3325"
-  grass-700: "#0b6040"
-  grass-100: "#ddf0e5"
-  yellow-card: "#ffc800"
-  red-card: "#b3261e"
-  ground: "#f3f5f1"
+  navy-950: "#0a1230"
+  navy-900: "#101c47"
+  cobalt-600: "#2d5bff"
+  volt: "#d4ff3a"
+  card-yellow: "#ffc400"
+  card-red: "#d92d20"
+  win: "#0f9d6a"
+  canvas: "#f4f6fb"
   paper: "#ffffff"
-  ink: "#0e1a14"
-  ink-muted: "#5a6761"
+  ink: "#0b1330"
+  ink-muted: "#5d678a"
 typography:
-  display: "Barlow Condensed 600/700, mayúsculas en títulos"
-  body: "Barlow 400/500/600, numerales tabulares"
+  display: "Archivo 800, mayúsculas, ancho 112% en títulos"
+  body: "Archivo 400/600/700, numerales tabulares"
 rounded:
-  control: 6px
-  tag: 3px
-  panel: 0px
+  control: 8px
+  block: 14px
+  tag: 4px
 spacing:
   base: 4px
 ---
 
 # Gestor Pro · Liga El Mirador
 
-Modo Operate. Cabecera verde césped casi negro con las categorías como pestañas y las secciones en una segunda fila pegajosa; sin barra lateral. Superficies planas: paneles cuadrados con regla superior de 3 px, tablas con líneas finas y encabezados pegajosos.
+Modo Operate. Una columna lateral de iconos (barra inferior deslizable en celular) y un título gigante por página con las categorías como control segmentado. Sin tarjetas: las secciones son un título con marcador lima y una regla gruesa marino; las tablas van directo sobre el fondo frío.
 
-Los acentos tienen significado deportivo: **amarillo tarjeta** marca atención, acción destacada y pestaña activa; **rojo tarjeta** marca peligro, descenso y derrotas; el **verde césped** es la marca y la clasificación directa. Los marcadores son bloques oscuros con dígitos condensados, iguales en la lista de partidos, el resumen, la hoja de vocalía y el modo marcador.
-
-Datos que informan: forma de los últimos 5 partidos (G/E/P) en la tabla, botones − / + para goles y tarjetas, etiquetas rectangulares pequeñas para estados. Movimiento solo donde comunica estado: pulsar un botón, el dígito del marcador al cambiar.
+Los bloques oscuros (próximo partido, hoja de vocalía, encabezados de fecha, barra de guardado) son los marcadores: marino casi negro con dígitos lima. El cobalto es la acción primaria y la clasificación directa; la lima resalta lo que pide atención; amarillo y rojo de tarjeta se reservan para sus significados deportivos (advertencia, peligro). Verde solo para "ganado" en la forma.

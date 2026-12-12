@@ -1,11 +1,11 @@
 // Tarjetas para compartir (WhatsApp / redes): se dibujan en un canvas y salen como imagen PNG.
 (function () {
   const W = 1080, H = 1350;
-  const EM = '#0a1f17', EM2 = '#0f3325', EM7 = '#0b6040', AM = '#ffc800', MUTE = '#98b8a8';
-  const D = '"Barlow Condensed", "Arial Narrow", sans-serif', B = '"Barlow", system-ui, sans-serif';
+  const EM = '#0a1230', EM2 = '#101c47', EM7 = '#2d5bff', AM = '#d4ff3a', MUTE = '#9aa7d9';
+  const D = '"Archivo", system-ui, sans-serif', B = '"Archivo", system-ui, sans-serif';
 
   async function fonts() {
-    try { await Promise.all(['700 80px "Barlow Condensed"', '500 40px "Barlow"', '600 40px "Barlow"'].map(f => document.fonts.load(f))); } catch (e) { /* usa la tipografía de respaldo */ }
+    try { await Promise.all(['800 80px "Archivo"', '500 40px "Archivo"', '700 40px "Archivo"'].map(f => document.fonts.load(f))); } catch (e) { /* usa la tipografía de respaldo */ }
   }
 
   function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
@@ -13,9 +13,9 @@
   function background(ctx) {
     ctx.fillStyle = EM; ctx.fillRect(0, 0, W, H);
     const g = ctx.createRadialGradient(W / 2, H * 1.05, 60, W / 2, H * 1.05, H * .8);
-    g.addColorStop(0, '#0e5a44'); g.addColorStop(1, 'rgba(4,38,28,0)');
+    g.addColorStop(0, '#26397f'); g.addColorStop(1, 'rgba(10,18,48,0)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = 'rgba(185,226,207,.09)'; ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(190,205,255,.1)'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.arc(W / 2, H / 2 + 40, 190, 0, Math.PI * 2); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(0, H / 2 + 40); ctx.lineTo(W, H / 2 + 40); ctx.stroke();
     ctx.fillStyle = AM; ctx.fillRect(0, 0, W, 16);
@@ -96,7 +96,7 @@
     [[740, 'PJ'], [850, 'DG'], [990, 'PTS']].forEach(([x, t]) => ctx.fillText(t, x, top + 18));
     rows.forEach((r, i) => {
       const y = top + 40 + i * rh;
-      rr(ctx, 60, y, W - 120, rh - 8, 16); ctx.fillStyle = 'rgba(7,59,44,.85)'; ctx.fill();
+      rr(ctx, 60, y, W - 120, rh - 8, 16); ctx.fillStyle = 'rgba(26,42,99,.85)'; ctx.fill();
       const zone = r.zone === 'dir' ? EM7 : r.zone === 'acc' ? AM : r.zone === 'rel' ? '#7a2a1d' : 'rgba(255,255,255,.1)';
       rr(ctx, 74, y + 10, 46, rh - 28, 10); ctx.fillStyle = zone; ctx.fill();
       ctx.fillStyle = r.zone === 'acc' ? EM : '#fff'; ctx.font = `700 32px ${D}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(r.pos), 97, y + (rh - 8) / 2);
@@ -104,7 +104,7 @@
       ctx.textAlign = 'left'; ctx.fillStyle = '#fff'; ctx.font = `700 36px ${D}`;
       let name = r.name; while (ctx.measureText(name).width > 440 && name.length > 4) name = name.slice(0, -2); if (name !== r.name) name += '…';
       ctx.fillText(name, 215, y + (rh - 8) / 2);
-      ctx.textAlign = 'right'; ctx.font = `600 32px ${B}`; ctx.fillStyle = '#cfe6da';
+      ctx.textAlign = 'right'; ctx.font = `600 32px ${B}`; ctx.fillStyle = '#cdd6f5';
       ctx.fillText(String(r.pj), 740, y + (rh - 8) / 2); ctx.fillText((r.gd > 0 ? '+' : '') + r.gd, 850, y + (rh - 8) / 2);
       ctx.fillStyle = AM; ctx.font = `700 44px ${D}`; ctx.fillText(String(r.pts), 990, y + (rh - 8) / 2);
     });

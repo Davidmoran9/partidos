@@ -39,45 +39,42 @@ const hideCat = typeof noCat !== 'undefined' && noCat;
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a1f17">
+  <meta name="theme-color" content="#0a1230">
   <title><%= title ? title + ' · ' : '' %>Gestor Pro · Liga El Mirador</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2l15 5v12c0 9-6 15-15 19C11 34 5 28 5 19V7z' fill='%230a1f17'/%3E%3Cpath d='M12 26v-7M20 26V13M28 26v-10' stroke='%23ffc800' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2l15 5v12c0 9-6 15-15 19C11 34 5 28 5 19V7z' fill='%230a1230'/%3E%3Cpath d='M12 26v-7M20 26V13M28 26v-10' stroke='%23d4ff3a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/static/css/app.css?v=<%= assetV %>">
 </head>
 <body>
-<header class="mast">
-  <div class="mast-top">
+<div class="shell">
+  <aside class="rail-nav no-print">
     <a class="brand" href="/" aria-label="Gestor Pro, ir al resumen">
-      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l15 5v12c0 9-6 15-15 19C11 34 5 28 5 19V7z" fill="#0b6040" stroke="#ffc800" stroke-width="1.6"/><path d="M12.5 26v-6M20 26V13.5M27.5 26v-9" stroke="#ffc800" stroke-width="3.6" stroke-linecap="round"/></svg>
-      <span><b>Liga El Mirador</b><small>Gestor Pro · Microfútbol · Barrio El Mirador Alto, Quito</small></span>
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l15 5v12c0 9-6 15-15 19C11 34 5 28 5 19V7z" fill="#2d5bff"/><path d="M12.5 26v-6M20 26V13.5M27.5 26v-9" stroke="#d4ff3a" stroke-width="3.8" stroke-linecap="round"/></svg>
     </a>
-    <% if (!hideCat) { %>
-      <nav class="cats no-print" aria-label="Categoría">
-        <% CAT_LINKS.forEach(c => { %><a href="<%= currentPath %>?cat=<%= c.slug %>" aria-current="<%= activeCat === c.slug %>"><%= c.label %></a><% }) %>
-      </nav>
-    <% } %>
-    <div class="mast-tools no-print">
-      <button type="button" class="tool" data-open-palette aria-label="Buscar en toda la app"><%- icon('search', 15) %><span>Buscar</span><kbd>Ctrl K</kbd></button>
-      <a class="tool live" href="/en-vivo" target="_blank" rel="noopener" title="Pantalla de marcador para la cancha o una TV"><span class="live-dot" aria-hidden="true"></span><span>Marcador</span></a>
-    </div>
-  </div>
-  <div class="mast-nav no-print">
-    <nav class="nav" aria-label="Secciones">
-      <% NAV.forEach((group, gi) => { %>
-        <% if (gi) { %><span class="sep" aria-hidden="true"></span><% } %>
-        <% group.forEach(it => { %><a href="<%= it.href %>" <%- section === it.id ? 'aria-current="page"' : '' %>><%- icon(it.icon, 17) %><%= it.label %></a><% }) %>
-      <% }) %>
-    </nav>
-  </div>
-</header>
+    <% NAV.forEach((group, gi) => { %>
+      <% if (gi) { %><span class="rail-sep" aria-hidden="true"></span><% } %>
+      <% group.forEach(it => { %><a class="item" href="<%= it.href %>" <%- section === it.id ? 'aria-current="page"' : '' %>><%- icon(it.icon, 22) %><%= it.label %></a><% }) %>
+    <% }) %>
+  </aside>
 
-<% if (flash) { %><div class="flash <%= flash.kind === 'bad' ? 'bad' : 'ok' %>" role="status"><div><%- icon(flash.kind === 'bad' ? 'alert' : 'check', 18) %><%= flash.msg %></div></div><% } %>
-<div class="wrap">
-  <div class="page-head"><h1><%= title %></h1><% if (SUB[section]) { %><p><%= SUB[section] %></p><% } %></div>
-  <main class="page"><%- body %></main>
+  <div class="content">
+    <header class="top">
+      <div class="titles"><h1><%= title %></h1><% if (SUB[section]) { %><p><%= SUB[section] %></p><% } %></div>
+      <div class="top-tools no-print">
+        <% if (!hideCat) { %>
+          <nav class="cats" aria-label="Categoría">
+            <% CAT_LINKS.forEach(c => { %><a href="<%= currentPath %>?cat=<%= c.slug %>" aria-current="<%= activeCat === c.slug %>"><%= c.label %></a><% }) %>
+          </nav>
+        <% } %>
+        <button type="button" class="tool" data-open-palette aria-label="Buscar en toda la app"><%- icon('search', 15) %><span>Buscar</span><kbd>Ctrl K</kbd></button>
+        <a class="tool live" href="/en-vivo" target="_blank" rel="noopener" title="Pantalla de marcador para la cancha o una TV"><span class="live-dot" aria-hidden="true"></span><span>Marcador</span></a>
+      </div>
+    </header>
+    <% if (flash) { %><div class="flash <%= flash.kind === 'bad' ? 'bad' : 'ok' %>" role="status"><div><%- icon(flash.kind === 'bad' ? 'alert' : 'check', 18) %><%= flash.msg %></div></div><% } %>
+    <main class="page"><%- body %></main>
+  </div>
 </div>
 
 <div id="palette" class="palette" role="dialog" aria-modal="true" aria-label="Buscador rápido" hidden>
