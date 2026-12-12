@@ -2,24 +2,31 @@
 const sigDefs = [
   { k: 'vocal', label: 'Vocal de turno', ph: m.vocalPerson || 'Nombre del vocal' },
   { k: 'referee', label: 'Árbitro', ph: m.referee || 'Nombre del árbitro' },
-  { k: 'caphome', label: 'Capitán · ' + m.home.name, ph: 'Nombre del capitán' },
-  { k: 'capaway', label: 'Capitán · ' + m.away.name, ph: 'Nombre del capitán' }
+  { k: 'caphome', label: 'Capitán de ' + m.home.name, ph: 'Nombre del capitán' },
+  { k: 'capaway', label: 'Capitán de ' + m.away.name, ph: 'Nombre del capitán' }
 ];
 const sides = [
   { key: 'home', team: m.home, players: homePlayers },
   { key: 'away', team: m.away, players: awayPlayers }
 ];
+const STATUS_OPTS = [
+  { v: 'Programado', t: 'Aún no se juega', d: 'El partido está pendiente', i: 'calendar' },
+  { v: 'Jugado', t: 'Ya se jugó', d: 'Se registran goles y firmas', i: 'check' },
+  { v: 'Walkover', t: 'No se presentó un equipo', d: 'Pierde 3 a 0 (Art. 46)', i: 'alert' },
+  { v: 'Suspendido', t: 'Se suspendió', d: 'No se terminó de jugar', i: 'x' }
+];
+const signedCount = sigDefs.filter(d => m.signatures[d.k]).length;
 %>
 <div class="row between no-print" style="margin-bottom:1rem">
-  <a class="btn btn-sm" href="/vocalia"><%- icon('back', 15) %>Hojas de vocalía</a>
+  <a class="btn btn-sm" href="/vocalia"><%- icon('back', 15) %>Volver a las hojas</a>
   <div class="row"><%- statusPill(m.status) %><button type="button" class="btn btn-sm btn-accent" data-share="share-data"><%- icon('upload', 15) %>Compartir resultado</button><button type="button" class="btn btn-sm" onclick="window.print()"><%- icon('print', 15) %>Imprimir acta</button></div>
 </div>
 
 <script type="application/json" id="share-data"><%- share %></script>
-<form id="vocalia-form" method="post" action="/vocalia/<%= m.id %>" autocomplete="off">
+<form id="vocalia-form" method="post" action="/vocalia/<%= m.id %>" autocomplete="off" data-signed="<%= signedCount %>">
   <div class="board">
     <div class="meta">
-      <span><b><%= catMeta.name %></b> · Fecha <b><%= m.round %></b> · <%= m.stage %></span>
+      <span><b><%= catMeta.name %></b> · Fecha <b><%= m.round %></b></span>
       <span><%= m.date ? dateEs(m.date) : 'Sin fecha' %><%= m.time ? ' · ' + m.time : '' %></span>
       <span><%= m.venue || league.venue %></span>
     </div>
@@ -30,78 +37,89 @@ const sides = [
       <input id="awayScore" name="awayScore" type="number" inputmode="numeric" min="0" max="99" value="<%= m.awayScore === null ? '' : m.awayScore %>" aria-label="Goles de <%= m.away.name %>">
     </div>
     <div class="club away"><span><%= m.away.name %></span><%- crest(m.away, 52) %></div>
-    <div class="auto no-print"><span id="auto-note">El marcador se calcula con los goles anotados por jugador.</span> <button type="button" class="btn btn-sm" id="score-from-goals" style="background:transparent;color:#d3e9df;border-color:#2c7a60">Recalcular</button></div>
+    <div class="auto no-print"><span id="auto-note">El marcador se llena solo con los goles que anotes en el paso 2.</span> <button type="button" class="btn btn-sm" id="score-from-goals">Volver a calcular</button></div>
   </div>
 
-  <div class="panel" style="margin-top:1.25rem">
-    <div class="panel-body grid-3">
-      <div class="field"><label for="status">Estado del partido</label>
-        <select id="status" name="status"><% MATCH_STATUS.forEach(s => { %><option <%= m.status === s ? 'selected' : '' %>><%= s %></option><% }) %></select>
-        <span class="hint">Walkover: no presentación, pérdida 3-0 (Art. 46).</span></div>
-      <div class="field"><label for="vocalClub">Club de vocalía</label><input id="vocalClub" type="text" name="vocalClub" value="<%= m.vocalClub %>" placeholder="Club que cumple la vocalía"></div>
-      <div class="field"><label for="vocalPerson">Vocal de turno</label><input id="vocalPerson" type="text" name="vocalPerson" value="<%= m.vocalPerson %>"></div>
-      <div class="field"><label for="referee">Árbitro</label><input id="referee" type="text" name="referee" value="<%= m.referee %>"></div>
-      <div class="field"><label for="refereeRating">Calificación al árbitro (Art. 60.l)</label>
-        <select id="refereeRating" name="refereeRating"><% REFEREE_RATINGS.forEach(r => { %><option <%= m.refereeRating === r ? 'selected' : '' %>><%= r %></option><% }) %></select></div>
+  <div class="todo no-print" id="todo" role="status" aria-live="polite"></div>
+
+  <section class="step">
+    <div class="step-head"><span class="step-n">1</span><div><h2>¿Se jugó el partido?</h2><p>Elige lo que pasó.</p></div></div>
+    <div class="status-pick" role="radiogroup" aria-label="Estado del partido">
+      <% STATUS_OPTS.forEach(o => { %>
+        <label class="opt"><input type="radio" name="status" value="<%= o.v %>" <%= m.status === o.v ? 'checked' : '' %>><span class="opt-box"><%- icon(o.i, 24) %><b><%= o.t %></b><small><%= o.d %></small></span></label>
+      <% }) %>
     </div>
-  </div>
-
-  <div class="rosters">
-    <% sides.forEach(s => { const saved = m.roster[s.key] || {}; %>
-    <section class="panel">
-      <div class="panel-head"><div class="team-cell"><%- crest(s.team, 28) %><%= s.team.name %></div><span class="muted small"><%= s.players.length %> calificados</span></div>
-      <div class="tbl-wrap">
-      <table class="tbl roster">
-        <thead><tr><th>#</th><th>Jugador</th><th class="center" title="Jugó">Jugó</th><th class="center" title="Goles">Gol</th><th class="center" title="Tarjeta amarilla">TA</th><th class="center" title="Tarjeta roja">TR</th></tr></thead>
-        <tbody>
-        <% if (!s.players.length) { %><tr><td colspan="6" class="empty">Sin jugadores calificados. Agrégalos abajo.</td></tr><% } %>
-        <% s.players.slice().sort((a, b) => Number(a.number) - Number(b.number)).forEach(p => { const r = saved[p.id] || {}; const susp = p.yellow > 0 && p.yellow % 4 === 0; %>
-          <tr>
-            <td class="n"><%= p.number %></td>
-            <td class="pname"><%= p.name %><% if (susp) { %> <span class="pill pill-bad" title="4 amarillas acumuladas (Art. 75)">Suspendido</span><% } else if (p.yellowsToNext === 1 && p.yellow > 0) { %> <span class="pill pill-warn" title="Una amarilla más y cumple suspensión">3 TA</span><% } %></td>
-            <td class="played" data-label="Jugó"><input type="checkbox" name="<%= s.key %>[<%= p.id %>][played]" <%= r.played ? 'checked' : '' %> aria-label="Jugó <%= p.name %>"></td>
-            <td class="center" data-label="Gol"><input type="number" inputmode="numeric" min="0" max="30" data-goals="<%= s.key %>" name="<%= s.key %>[<%= p.id %>][goals]" value="<%= r.goals || '' %>" placeholder="0" aria-label="Goles de <%= p.name %>"></td>
-            <td class="center yc" data-label="Amarilla"><input type="number" inputmode="numeric" min="0" max="2" name="<%= s.key %>[<%= p.id %>][yellow]" value="<%= r.yellow || '' %>" placeholder="0" aria-label="Amarillas de <%= p.name %>"></td>
-            <td class="center rc" data-label="Roja"><input type="number" inputmode="numeric" min="0" max="1" name="<%= s.key %>[<%= p.id %>][red]" value="<%= r.red || '' %>" placeholder="0" aria-label="Roja de <%= p.name %>"></td>
-          </tr>
-        <% }) %>
-        </tbody>
-      </table>
+    <details class="more">
+      <summary>Datos del vocal y del árbitro</summary>
+      <div class="grid-3" style="padding-top:1rem">
+        <div class="field"><label for="vocalPerson">Nombre del vocal de turno</label><input id="vocalPerson" type="text" name="vocalPerson" value="<%= m.vocalPerson %>"></div>
+        <div class="field"><label for="vocalClub">Club que hace la vocalía</label><input id="vocalClub" type="text" name="vocalClub" value="<%= m.vocalClub %>"></div>
+        <div class="field"><label for="referee">Nombre del árbitro</label><input id="referee" type="text" name="referee" value="<%= m.referee %>"></div>
+        <div class="field"><label for="refereeRating">¿Cómo arbitró? (Art. 60.l)</label>
+          <select id="refereeRating" name="refereeRating"><% REFEREE_RATINGS.forEach(r => { %><option <%= m.refereeRating === r ? 'selected' : '' %>><%= r %></option><% }) %></select></div>
       </div>
-      <div class="quickadd no-print">
-        <span class="lbl">Agregar jugador a la nómina (se guarda con la hoja)</span>
-        <input type="text" name="qa_<%= s.key %>_num" placeholder="N.º" maxlength="3" aria-label="Número">
-        <input type="text" name="qa_<%= s.key %>_name" placeholder="Nombre completo" aria-label="Nombre del jugador nuevo">
-      </div>
-    </section>
-    <% }) %>
-  </div>
+    </details>
+  </section>
 
-  <div class="panel" style="margin-top:1.25rem">
-    <div class="panel-head"><h2>Informes</h2></div>
-    <div class="panel-body grid-2">
-      <div class="field"><label for="vocalReport">Informe del vocal (Art. 60.g)</label><textarea id="vocalReport" name="vocalReport" placeholder="Incidentes durante o después del partido"><%= m.vocalReport %></textarea></div>
-      <div class="field"><label for="refereeReport">Informe del árbitro (Art. 67)</label><textarea id="refereeReport" name="refereeReport" placeholder="Informe arbitral"><%= m.refereeReport %></textarea></div>
+  <section class="step">
+    <div class="step-head"><span class="step-n">2</span><div><h2>Goles y tarjetas</h2><p>Toca <b>+</b> cada vez que un jugador anote un gol o reciba una tarjeta. Marca la casilla de los que jugaron.</p></div></div>
+    <div class="rosters">
+      <% sides.forEach(s => { const saved = m.roster[s.key] || {}; %>
+      <div class="roster-box">
+        <div class="team-title"><%- crest(s.team, 36) %><b><%= s.team.name %></b><span class="muted small"><%= s.players.length %> jugadores</span></div>
+        <div class="tbl-wrap">
+        <table class="tbl roster">
+          <thead><tr><th>N.º</th><th>Jugador</th><th class="center">Jugó</th><th class="center">Goles</th><th class="center">Amarilla</th><th class="center">Roja</th></tr></thead>
+          <tbody>
+          <% if (!s.players.length) { %><tr><td colspan="6" class="empty">Este club no tiene jugadores. Agrégalos aquí abajo.</td></tr><% } %>
+          <% s.players.slice().sort((a, b) => Number(a.number) - Number(b.number)).forEach(p => { const r = saved[p.id] || {}; const susp = p.yellow > 0 && p.yellow % 4 === 0; %>
+            <tr>
+              <td class="n"><%= p.number %></td>
+              <td class="pname" data-n="<%= p.number %>"><%= p.name %><% if (susp) { %> <span class="pill pill-bad" title="4 amarillas acumuladas (Art. 75)">Suspendido</span><% } else if (p.yellowsToNext === 1 && p.yellow > 0) { %> <span class="pill pill-warn" title="Con una amarilla más cumple suspensión">Tiene 3 amarillas</span><% } %></td>
+              <td class="played" data-label="Jugó"><input type="checkbox" name="<%= s.key %>[<%= p.id %>][played]" <%= r.played ? 'checked' : '' %> aria-label="Jugó <%= p.name %>"></td>
+              <td class="center" data-label="Goles"><input type="number" inputmode="numeric" min="0" max="30" data-goals="<%= s.key %>" name="<%= s.key %>[<%= p.id %>][goals]" value="<%= r.goals || '' %>" placeholder="0" aria-label="Goles de <%= p.name %>"></td>
+              <td class="center yc" data-label="Amarilla"><input type="number" inputmode="numeric" min="0" max="2" name="<%= s.key %>[<%= p.id %>][yellow]" value="<%= r.yellow || '' %>" placeholder="0" aria-label="Tarjetas amarillas de <%= p.name %>"></td>
+              <td class="center rc" data-label="Roja"><input type="number" inputmode="numeric" min="0" max="1" name="<%= s.key %>[<%= p.id %>][red]" value="<%= r.red || '' %>" placeholder="0" aria-label="Tarjeta roja de <%= p.name %>"></td>
+            </tr>
+          <% }) %>
+          </tbody>
+        </table>
+        </div>
+        <div class="quickadd no-print">
+          <span class="lbl">¿Falta un jugador en la lista? Escríbelo aquí y se agrega al guardar</span>
+          <input type="text" name="qa_<%= s.key %>_num" placeholder="N.º" maxlength="3" aria-label="Número del jugador nuevo">
+          <input type="text" name="qa_<%= s.key %>_name" placeholder="Nombre completo" aria-label="Nombre del jugador nuevo">
+        </div>
+      </div>
+      <% }) %>
     </div>
-  </div>
+  </section>
 
-  <div class="panel" style="margin-top:1.25rem">
-    <div class="panel-head"><h2>Firmas del acta</h2><span class="muted small">Traza con el dedo o el mouse · el capitán que no firma paga $2.50 (Art. 103)</span></div>
-    <div class="panel-body sigs">
+  <section class="step">
+    <div class="step-head"><span class="step-n">3</span><div><h2>Informes</h2><p>Solo si pasó algo que deba quedar escrito. Si no, déjalos en blanco.</p></div></div>
+    <div class="grid-2">
+      <div class="field"><label for="vocalReport">Lo que anota el vocal (Art. 60.g)</label><textarea id="vocalReport" name="vocalReport" placeholder="Incidentes durante o después del partido"><%= m.vocalReport %></textarea></div>
+      <div class="field"><label for="refereeReport">Lo que informa el árbitro (Art. 67)</label><textarea id="refereeReport" name="refereeReport" placeholder="Informe del árbitro"><%= m.refereeReport %></textarea></div>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="step-n">4</span><div><h2>Firmas del acta</h2><p>Firma con el dedo o con el mouse dentro del recuadro. Hacen falta las 4 firmas. El capitán que no firma paga $2.50 (Art. 103).</p></div></div>
+    <div class="sigs">
       <% sigDefs.forEach(d => { const sg = m.signatures[d.k]; %>
         <div class="sig <%= sg ? 'signed' : '' %>">
           <span class="lbl"><%= d.label %></span>
           <canvas data-src="<%= sg ? sg.image : '' %>" aria-label="Recuadro de firma: <%= d.label %>"></canvas>
           <input type="hidden" name="sig_<%= d.k %>" value="">
           <input class="sig-name" type="text" name="signame_<%= d.k %>" value="<%= sg ? sg.name : '' %>" placeholder="<%= d.ph %>" aria-label="Nombre de quien firma">
-          <div class="sig-actions"><span data-sig-status><%= sg ? 'Firmado ' + dateTimeEs(sg.signedAt) : 'Sin firma' %></span><button type="button" class="btn btn-sm no-print" data-sig-clear>Borrar</button></div>
+          <div class="sig-actions"><span data-sig-status><%= sg ? 'Firmado ' + dateTimeEs(sg.signedAt) : 'Sin firmar' %></span><button type="button" class="btn btn-sm no-print" data-sig-clear>Borrar y firmar de nuevo</button></div>
         </div>
       <% }) %>
     </div>
-  </div>
+  </section>
 
   <div class="savebar no-print">
-    <button class="btn btn-primary"><%- icon('check', 16) %>Guardar hoja de vocalía</button>
-    <span class="muted small">Al guardar se actualizan la tabla, goleadores y las multas por tarjeta (Art. 94: amarilla $0.50 · roja $1.00).</span>
+    <button class="btn btn-accent btn-lg"><%- icon('check', 20) %>Guardar hoja de vocalía</button>
+    <span class="save-note" id="save-note">Al guardar se actualizan la tabla, los goleadores y las multas por tarjeta.</span>
   </div>
 </form>

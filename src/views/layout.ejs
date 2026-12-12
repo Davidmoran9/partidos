@@ -45,6 +45,7 @@ const hideCat = typeof noCat !== 'undefined' && noCat;
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500..900&family=Schibsted+Grotesk:wght@400..800&display=swap">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2l15 5v12c0 9-6 15-15 19C11 34 5 28 5 19V7z' fill='%230a1230'/%3E%3Cpath d='M12 26v-7M20 26V13M28 26v-10' stroke='%23d4ff3a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>try{var z=localStorage.getItem("size");if(z)document.documentElement.setAttribute("data-size",z)}catch(e){}</script>
   <link rel="stylesheet" href="/static/css/app.css?v=<%= assetV %>">
 </head>
 <body data-cat="<%= activeCat %>">
@@ -68,6 +69,7 @@ const hideCat = typeof noCat !== 'undefined' && noCat;
             <% CAT_LINKS.forEach(c => { %><a href="<%= currentPath %>?cat=<%= c.slug %>" aria-current="<%= activeCat === c.slug %>"><%= c.label %></a><% }) %>
           </nav>
         <% } %>
+        <div class="size-ctl no-print" role="group" aria-label="Tamaño de la letra"><button type="button" data-size="s" aria-label="Letra pequeña" title="Letra pequeña">A</button><button type="button" data-size="m" aria-label="Letra normal" title="Letra normal">A</button><button type="button" data-size="xl" aria-label="Letra muy grande" title="Letra muy grande">A</button></div>
         <button type="button" class="tool" data-open-palette aria-label="Buscar en toda la app"><%- icon('search', 15) %><span>Buscar</span><kbd>Ctrl K</kbd></button>
         <a class="tool live" href="/en-vivo" target="_blank" rel="noopener" title="Pantalla de marcador para la cancha o una TV"><span class="live-dot" aria-hidden="true"></span><span>Marcador</span></a>
       </div>
@@ -77,7 +79,7 @@ const hideCat = typeof noCat !== 'undefined' && noCat;
   </div>
 </div>
 
-<button type="button" class="bot-fab no-print" data-bot-open aria-label="Abrir el asistente de la Liga"><%- icon('chat', 22) %><span>Asistente</span></button>
+<button type="button" class="bot-fab no-print" data-bot-open aria-label="Abrir el asistente de la Liga"><%- icon('chat', 22) %><span>Ayuda</span></button>
 <section id="bot" class="bot no-print" role="dialog" aria-label="Asistente de la Liga" hidden>
   <header class="bot-head">
     <div><b>Asistente de la Liga</b><small>Reglamento, partidos, multas y cómo usar el sistema</small></div>

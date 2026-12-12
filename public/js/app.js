@@ -8,6 +8,19 @@
     if (msg && !window.confirm(msg)) e.preventDefault();
   });
 
+
+  // Tamaño de la letra (se recuerda en este navegador)
+  const sizeBtns = $$('.size-ctl [data-size]');
+  const cur = document.documentElement.getAttribute('data-size') || 'm';
+  sizeBtns.forEach(b => {
+    b.setAttribute('aria-pressed', String(b.dataset.size === cur));
+    b.addEventListener('click', () => {
+      document.documentElement.setAttribute('data-size', b.dataset.size);
+      try { localStorage.setItem('size', b.dataset.size); } catch (e) { /* sin almacenamiento */ }
+      sizeBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    });
+  });
+
   // Imágenes (escudo, foto): se reducen en el navegador y viajan como dataURL.
   $$('input[type=file][data-image-to]').forEach(inp => {
     inp.addEventListener('change', () => {
@@ -71,6 +84,31 @@
     form.addEventListener('input', e => { if (e.target.matches('input[data-goals]')) refresh(); });
     const reset = $('#score-from-goals');
     if (reset) reset.addEventListener('click', () => { touched = false; refresh(); if (note) note.textContent = 'El marcador se calcula con los goles anotados.'; });
+  }
+
+
+  // Hoja de vocalía: lista de lo que falta antes de guardar
+  const vf = $('#vocalia-form');
+  if (vf) {
+    const todo = $('#todo'), note = $('#save-note');
+    const check = () => {
+      const status = (vf.querySelector('input[name=status]:checked') || {}).value;
+      const played = status === 'Jugado' || status === 'Walkover';
+      const missing = [];
+      if (played) {
+        if ($('#homeScore').value === '' || $('#awayScore').value === '') missing.push('poner el marcador');
+        const signed = $$('.sig.signed', vf).length;
+        if (signed < 4) missing.push(signed === 3 ? 'falta 1 firma' : `faltan ${4 - signed} firmas`);
+      }
+      const ok = missing.length === 0;
+      todo.className = 'todo no-print ' + (ok ? 'ok' : 'warn');
+      todo.textContent = !status ? 'Elige primero si el partido ya se jugó.' : (played ? (ok ? 'Todo listo. Ya puedes guardar la hoja.' : 'Antes de guardar: ' + missing.join(' y ') + '.') : 'Puedes guardar. Todavía no se piden goles ni firmas.');
+      if (note) note.textContent = ok || !played ? 'Al guardar se actualizan la tabla, los goleadores y las multas por tarjeta.' : 'Puedes guardar ahora y completar las firmas después.';
+    };
+    vf.addEventListener('input', check); vf.addEventListener('change', check);
+    vf.addEventListener('pointerup', () => setTimeout(check, 50));
+    $$('[data-sig-clear]', vf).forEach(b => b.addEventListener('click', () => setTimeout(check, 50)));
+    check();
   }
 
   // Tesorería: conceptos frecuentes del Art. 19 / 27 / 55

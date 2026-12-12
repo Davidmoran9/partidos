@@ -11,6 +11,7 @@
   let history = [];
   try { history = JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch (e) { history = []; }
   let busy = false;
+  let lastCtx = null;
 
   // **negrita** sin innerHTML
   function rich(el, text) {
@@ -58,9 +59,10 @@
     chips([]);
     const typing = bubble('bot', '…'); typing.classList.add('typing');
     try {
-      const r = await fetch('/asistente?q=' + encodeURIComponent(q) + '&cat=' + encodeURIComponent(document.body.dataset.cat || ''), { headers: { Accept: 'application/json' } });
+      const r = await fetch('/asistente?q=' + encodeURIComponent(q) + '&cat=' + encodeURIComponent(document.body.dataset.cat || '') + (lastCtx ? '&last=' + encodeURIComponent(JSON.stringify(lastCtx)) : ''), { headers: { Accept: 'application/json' } });
       const d = await r.json();
       typing.remove();
+      if (d.ctx) lastCtx = d.ctx;
       bubble('bot', d.text, d.links); history.push({ r: 'bot', t: d.text, l: d.links });
       chips(d.chips);
     } catch (e) {
