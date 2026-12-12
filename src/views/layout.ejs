@@ -39,19 +39,19 @@ const hideCat = typeof noCat !== 'undefined' && noCat;
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a1230">
+  <meta name="theme-color" content="#08261a">
   <title><%= title ? title + ' · ' : '' %>Gestor Pro · Liga El Mirador</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500..900&family=Schibsted+Grotesk:wght@400..800&display=swap">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2l15 5v12c0 9-6 15-15 19C11 34 5 28 5 19V7z' fill='%230a1230'/%3E%3Cpath d='M12 26v-7M20 26V13M28 26v-10' stroke='%23d4ff3a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/static/css/app.css?v=<%= assetV %>">
 </head>
-<body>
+<body data-cat="<%= activeCat %>">
 <div class="shell">
   <aside class="rail-nav no-print">
     <a class="brand" href="/" aria-label="Gestor Pro, ir al resumen">
-      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l15 5v12c0 9-6 15-15 19C11 34 5 28 5 19V7z" fill="#2d5bff"/><path d="M12.5 26v-6M20 26V13.5M27.5 26v-9" stroke="#d4ff3a" stroke-width="3.8" stroke-linecap="round"/></svg>
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l15 5v12c0 9-6 15-15 19C11 34 5 28 5 19V7z" fill="#1b7d3b"/><path d="M12.5 26v-6M20 26V13.5M27.5 26v-9" stroke="#ffd21f" stroke-width="3.8" stroke-linecap="round"/></svg>
     </a>
     <% NAV.forEach((group, gi) => { %>
       <% if (gi) { %><span class="rail-sep" aria-hidden="true"></span><% } %>
@@ -77,6 +77,20 @@ const hideCat = typeof noCat !== 'undefined' && noCat;
   </div>
 </div>
 
+<button type="button" class="bot-fab no-print" data-bot-open aria-label="Abrir el asistente de la Liga"><%- icon('chat', 22) %><span>Asistente</span></button>
+<section id="bot" class="bot no-print" role="dialog" aria-label="Asistente de la Liga" hidden>
+  <header class="bot-head">
+    <div><b>Asistente de la Liga</b><small>Reglamento, partidos, multas y cómo usar el sistema</small></div>
+    <button type="button" class="bot-x" data-bot-close aria-label="Cerrar el asistente"><%- icon('x', 18) %></button>
+  </header>
+  <div class="bot-log" id="bot-log" aria-live="polite"></div>
+  <div class="bot-chips" id="bot-chips"></div>
+  <form class="bot-form" id="bot-form" autocomplete="off">
+    <input type="text" id="bot-input" maxlength="300" placeholder="Escribe tu pregunta…" aria-label="Escribe tu pregunta">
+    <button class="btn btn-primary" aria-label="Enviar pregunta"><%- icon('send', 16) %></button>
+  </form>
+</section>
+
 <div id="palette" class="palette" role="dialog" aria-modal="true" aria-label="Buscador rápido" hidden>
   <div class="pal-box">
     <div class="pal-in"><%- icon('search', 18) %><input type="text" placeholder="Busca un club, jugador, partido o página…" aria-label="Buscar" autocomplete="off"><kbd>Esc</kbd></div>
@@ -87,6 +101,7 @@ const hideCat = typeof noCat !== 'undefined' && noCat;
 <script src="/static/js/app.js?v=<%= assetV %>" defer></script>
 <script src="/static/js/signature.js?v=<%= assetV %>" defer></script>
 <script src="/static/js/palette.js?v=<%= assetV %>" defer></script>
+<script src="/static/js/assistant.js?v=<%= assetV %>" defer></script>
 <script src="/static/js/share.js?v=<%= assetV %>" defer></script>
 </body>
 </html>

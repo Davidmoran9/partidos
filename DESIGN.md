@@ -1,21 +1,21 @@
 ---
 name: Gestor Pro · Liga El Mirador
-description: Gestión de liga barrial, identidad "Noche de fecha": marino, cobalto y lima eléctrica.
+description: Gestión de liga barrial, identidad "Cancha": verde de césped y de noche, tiza fría y amarillo de tarjeta.
 colors:
-  navy-950: "#0a1230"
-  navy-900: "#101c47"
-  cobalt-600: "#2d5bff"
-  volt: "#d4ff3a"
+  pitch-950: "#08261a"
+  pitch-900: "#0d3624"
+  grass-600: "#1b7d3b"
+  highlight: "#ffd21f"
   card-yellow: "#ffc400"
   card-red: "#d92d20"
   win: "#0f9d6a"
-  canvas: "#f4f6fb"
+  canvas: "#eef2ec"
   paper: "#ffffff"
-  ink: "#0b1330"
-  ink-muted: "#5d678a"
+  ink: "#0a1f15"
+  ink-muted: "#566a5e"
 typography:
-  display: "Archivo 800, mayúsculas, ancho 112% en títulos"
-  body: "Archivo 400/600/700, numerales tabulares"
+  display: "Big Shoulders Display 800/900, mayúsculas, rótulo de camiseta"
+  body: "Schibsted Grotesk 400/600/700"
 rounded:
   control: 8px
   block: 14px

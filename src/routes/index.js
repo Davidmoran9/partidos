@@ -13,11 +13,14 @@ const documents = require('../controllers/documents');
 const rules = require('../controllers/rules');
 const backup = require('../controllers/backup');
 const tv = require('../controllers/tv');
+const assistant = require('../controllers/assistant');
 
 r.get('/salud', (req, res) => res.json({ ok: true, hora: new Date().toISOString() }));
 
 r.get('/en-vivo', tv.index);
 r.get('/buscar', tv.search);
+r.get('/asistente', assistant.ask);
+r.get('/asistente/sugerencias', assistant.chips);
 
 r.get('/', dashboard.index);
 r.get('/posiciones', standings.index);
